@@ -1,0 +1,9 @@
+{
+    "resource_pack_name": "skybluetech_nuclear",
+    "texture_name": "atlas.terrain",
+    "texture_data": {
+        "skybluetech:fission_reactor_frame": {
+            "textures": "textures/blocks/stnc/fission_reactor_frame"
+        }
+    }
+}
