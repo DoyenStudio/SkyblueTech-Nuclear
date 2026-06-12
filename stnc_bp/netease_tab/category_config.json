@@ -1,0 +1,9 @@
+{
+    "category": [
+        {
+            "icon": "textures/icon/icon",
+            "labelText": "itemCategory.name.skybluetech",
+            "name": "skybluetech"
+        }
+    ]
+}

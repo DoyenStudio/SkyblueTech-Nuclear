@@ -1,0 +1,7 @@
+{
+    "ui_defs": [
+        "ui/NeteaseContainerUI.json",
+        "ui/NuclearMatterCentrifugeUI.json",
+        "ui/SkybluePanelLib.json"
+    ]
+}
