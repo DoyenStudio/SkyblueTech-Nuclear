@@ -1,0 +1,28 @@
+{
+    "format_version": "1.20.10",
+    "minecraft:recipe_shaped": {
+        "description": {
+            "identifier": "stnc:hazmat_mask_craft"
+        },
+        "key": {
+            "D": {
+                "item": "minecraft:orange_dye"
+            },
+            "I": {
+                "item": "skybluetech:lead_ingot"
+            }
+        },
+        "pattern": [
+            "III",
+            "IDI"
+        ],
+        "result": {
+            "count": 1,
+            "data": 0,
+            "item": "stnc:hazmat_mask"
+        },
+        "tags": [
+            "crafting_table"
+        ]
+    }
+}

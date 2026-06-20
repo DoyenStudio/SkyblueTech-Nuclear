@@ -1,0 +1,12 @@
+{
+    "format_version": "1.10",
+    "minecraft:item": {
+        "components": {
+            "minecraft:icon": "stnc:hazmat_pants"
+        },
+        "description": {
+            "category": "Equipment",
+            "identifier": "stnc:hazmat_pants"
+        }
+    }
+}

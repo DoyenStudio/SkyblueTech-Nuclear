@@ -1,0 +1,31 @@
+{
+    "format_version": "1.10",
+    "minecraft:item": {
+        "components": {
+            "minecraft:max_damage": 195,
+            "minecraft:max_stack_size": 1,
+            "minecraft:tags": {
+                "tags": [
+                    "stnc:hazmat_suit",
+                    "skybluetech:object_upgrader/armor",
+                    "skybluetech:object_upgrader/armor/boots"
+                ]
+            },
+            "netease:armor": {
+                "armor_slot": 3,
+                "defense": 1,
+                "enchantment": 9,
+                "knockback_resistance": 0.0,
+                "toughness": 0
+            },
+            "netease:customtips": {
+                "value": "\n§7WIP"
+            }
+        },
+        "description": {
+            "category": "stnc",
+            "custom_item_type": "armor",
+            "identifier": "stnc:hazmat_boots"
+        }
+    }
+}

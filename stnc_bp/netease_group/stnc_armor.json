@@ -1,0 +1,14 @@
+{
+    "groups": [
+        {
+            "group_name": "itemGroup.stnc.armor",
+            "icon": "stnc:hazmat_gown",
+            "list": [
+                "stnc:hazmat_mask",
+                "stnc:hazmat_gown",
+                "stnc:hazmat_pants",
+                "stnc:hazmat_boots"
+            ]
+        }
+    ]
+}

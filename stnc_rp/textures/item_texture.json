@@ -1,0 +1,21 @@
+{
+    "resource_pack_name": "skybluetech_nuclear",
+    "texture_data": {
+        "stnc:fluid_concrete_bucket": {
+            "textures": "textures/item/buckets/fluid_concrete_bucket"
+        },
+        "stnc:hazmat_boots": {
+            "textures": "textures/item/armor/hazmat_boots"
+        },
+        "stnc:hazmat_gown": {
+            "textures": "textures/item/armor/hazmat_gown"
+        },
+        "stnc:hazmat_mask": {
+            "textures": "textures/item/armor/hazmat_mask"
+        },
+        "stnc:hazmat_pants": {
+            "textures": "textures/item/armor/hazmat_pants"
+        }
+    },
+    "texture_name": "atlas.items"
+}
