@@ -1,4 +1,6 @@
 from type_completion.SkyblueTech_Mod.behavior_pack.skybluetech_scripts.skybluetech.common.mini_jei.core import (
+    RecipeBase,
+    Element,
     Recipe,
     Input,
     Output,
@@ -8,9 +10,12 @@ from type_completion.SkyblueTech_Mod.behavior_pack.skybluetech_scripts.skybluete
     MarshalOutputs,
     UnmarshalInputs,
     UnmarshalOutputs,
+    RegisterRecipe,
 )
 
 __all__ = [
+    "RecipeBase",
+    "Element",
     "Recipe",
     "Input",
     "Output",
@@ -20,4 +25,5 @@ __all__ = [
     "MarshalOutputs",
     "UnmarshalInputs",
     "UnmarshalOutputs",
+    "RegisterRecipe",
 ]

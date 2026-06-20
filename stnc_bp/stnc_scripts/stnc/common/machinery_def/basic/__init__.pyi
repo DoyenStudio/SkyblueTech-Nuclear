@@ -1,0 +1,31 @@
+from type_completion.SkyblueTech_Mod.behavior_pack.skybluetech_scripts.skybluetech.common.machinery_def.basic import (
+    ENV_TEMPERATURE,
+    FluidSlotClient,
+    FluidSlotServer,
+    K_DEACTIVE_FLAGS,
+    K_DESTROY_FLAG,
+    K_FLUID_ID,
+    K_FLUID_VOLUME,
+    K_HEAT_VALUE,
+    K_MAX_VOLUME,
+    K_PROGRESS,
+    K_STORE_RF,
+    K_STRUCTURE_LACKED_BLOCKS,
+    K_TICKS_LEFT,
+)
+
+__all__ = [
+    "ENV_TEMPERATURE",
+    "FluidSlotClient",
+    "FluidSlotServer",
+    "K_DEACTIVE_FLAGS",
+    "K_DESTROY_FLAG",
+    "K_FLUID_ID",
+    "K_FLUID_VOLUME",
+    "K_HEAT_VALUE",
+    "K_MAX_VOLUME",
+    "K_PROGRESS",
+    "K_STORE_RF",
+    "K_STRUCTURE_LACKED_BLOCKS",
+    "K_TICKS_LEFT",
+]

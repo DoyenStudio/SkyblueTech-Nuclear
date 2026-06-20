@@ -1,7 +1,13 @@
 # coding=utf-8
-import mod.server.extraServerApi as serverApi
+from stnc_scripts.tooldelta.internal import InServerEnv
 
-define = serverApi.ImportModule(
+
+if InServerEnv():
+    import mod.server.extraServerApi as api
+else:
+    import mod.client.extraClientApi as api
+
+define = api.ImportModule(
     "skybluetech_scripts.skybluetech.common.mini_jei.machinery.define"
 )
 
