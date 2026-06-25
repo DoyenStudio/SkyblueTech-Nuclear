@@ -1,9 +1,37 @@
 {
     "resource_pack_name": "skybluetech_nuclear",
-    "texture_name": "atlas.terrain",
     "texture_data": {
-        "skybluetech:fission_reactor_frame": {
-            "textures": "textures/blocks/stnc/fission_reactor_frame"
+        "stnc:basic_water_flowing": {
+            "quad": 1,
+            "textures": "textures/fluid/basic_water_flowing"
+        },
+        "stnc:basic_water_static": {
+            "textures": "textures/fluid/basic_water_static"
+        },
+        "stnc:compact_reactor_vessel_front": {
+            "textures": "textures/machines/compact_reactor_vessel_front"
+        },
+        "stnc:compact_reactor_vessel_front_active": {
+            "textures": "textures/machines/flipbook_textures/compact_reactor_vessel_front_active"
+        },
+        "stnc:frame": {
+            "textures": "textures/machines/frame"
+        },
+        "stnc:nc_frame": {
+            "textures": "textures/machines/nc_frame"
+        },
+        "stnc:nc_frame_bottom": {
+            "textures": "textures/machines/nc_frame_bottom"
+        },
+        "stnc:nc_frame_top": {
+            "textures": "textures/machines/nc_frame_top"
+        },
+        "stnc:nuclear_matter_centrifuge_front": {
+            "textures": "textures/machines/nuclear_matter_centrifuge_front"
+        },
+        "stnc:nuclear_matter_centrifuge_front_active": {
+            "textures": "textures/machines/flipbook_textures/nuclear_matter_centrifuge_front_active"
         }
-    }
+    },
+    "texture_name": "atlas.terrain"
 }

@@ -1,7 +1,9 @@
 {
     "ui_defs": [
-        "ui/NeteaseContainerUI.json",
+        "ui/CompactReactorVesselUI.json",
+        "ui/netease_container.json",
         "ui/NuclearMatterCentrifugeUI.json",
+        "ui/RecipeCheckerLib.json",
         "ui/SkybluePanelLib.json"
     ]
 }

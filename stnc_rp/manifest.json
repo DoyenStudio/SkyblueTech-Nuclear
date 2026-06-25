@@ -1,39 +1,27 @@
 {
-    "format_version": 1,
+    "format_version": 2,
     "header": {
-        "description": "",
-        "name": "",
-        "uuid": "d67ff67d-a159-492c-a008-df960450a3df",
-        "version": [
-            1,
-            0,
-            0
-        ],
         "min_engine_version": [
             1,
             18,
             0
-        ]
+        ],
+        "uuid": "768d4c94-d9d4-40ed-ac90-561e91f873b2",
+        "version": [
+            0,
+            0,
+            1
+        ],
+        "name": "STNCResPack"
     },
     "modules": [
         {
-            "description": "",
             "type": "resources",
-            "uuid": "1b273765-0224-401c-b2e7-952f66aafae0",
+            "uuid": "25c380f4-9e15-452b-bd16-b31a1961d3f9",
             "version": [
-                1,
                 0,
-                0
-            ]
-        }
-    ],
-    "dependencies": [
-        {
-            "uuid": "1835296c-0ddd-48a6-82b3-4894a972d7a5",
-            "version": [
-                1,
                 0,
-                0
+                1
             ]
         }
     ]

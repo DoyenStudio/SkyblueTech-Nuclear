@@ -1,6 +1,103 @@
 {
     "format_version": "1.1.0",
-    "skybluetech:fission_reactor_frame": {
-        "textures": "skybluetech:fission_reactor_frame"
+    "stnc:compact_reactor_vessel": {
+        "textures": {
+            "down": "stnc:nc_frame_bottom",
+            "east": "stnc:frame",
+            "north": "stnc:compact_reactor_vessel_front",
+            "south": "stnc:nc_frame",
+            "up": "stnc:nc_frame_top",
+            "west": "stnc:frame"
+        }
+    },
+    "stnc:flowing_fluid_concrete": {
+        "blockshape": "water",
+        "textures": {
+            "down": "stnc:basic_water_static",
+            "side": "stnc:basic_water_flowing",
+            "up": "stnc:basic_water_flowing"
+        }
+    },
+    "stnc:flowing_matter_acid_hf": {
+        "blockshape": "water",
+        "textures": {
+            "down": "stnc:basic_water_static",
+            "side": "stnc:basic_water_flowing",
+            "up": "stnc:basic_water_flowing"
+        }
+    },
+    "stnc:flowing_matter_uf6": {
+        "blockshape": "water",
+        "textures": {
+            "down": "stnc:basic_water_static",
+            "side": "stnc:basic_water_flowing",
+            "up": "stnc:basic_water_flowing"
+        }
+    },
+    "stnc:flowing_matter_uf6_235": {
+        "blockshape": "water",
+        "textures": {
+            "down": "stnc:basic_water_static",
+            "side": "stnc:basic_water_flowing",
+            "up": "stnc:basic_water_flowing"
+        }
+    },
+    "stnc:flowing_matter_uf6_238": {
+        "blockshape": "water",
+        "textures": {
+            "down": "stnc:basic_water_static",
+            "side": "stnc:basic_water_flowing",
+            "up": "stnc:basic_water_flowing"
+        }
+    },
+    "stnc:fluid_concrete": {
+        "blockshape": "water",
+        "textures": {
+            "down": "stnc:basic_water_static",
+            "side": "stnc:basic_water_flowing",
+            "up": "stnc:basic_water_static"
+        }
+    },
+    "stnc:matter_acid_hf": {
+        "blockshape": "water",
+        "textures": {
+            "down": "stnc:basic_water_static",
+            "side": "stnc:basic_water_flowing",
+            "up": "stnc:basic_water_static"
+        }
+    },
+    "stnc:matter_uf6": {
+        "blockshape": "water",
+        "textures": {
+            "down": "stnc:basic_water_static",
+            "side": "stnc:basic_water_flowing",
+            "up": "stnc:basic_water_static"
+        }
+    },
+    "stnc:matter_uf6_235": {
+        "blockshape": "water",
+        "textures": {
+            "down": "stnc:basic_water_static",
+            "side": "stnc:basic_water_flowing",
+            "up": "stnc:basic_water_static"
+        }
+    },
+    "stnc:matter_uf6_238": {
+        "blockshape": "water",
+        "textures": {
+            "down": "stnc:basic_water_static",
+            "side": "stnc:basic_water_flowing",
+            "up": "stnc:basic_water_static"
+        }
+    },
+    "stnc:nuclear_matter_centrifuge": {
+        "textures": {
+            "down": "stnc:nc_frame_bottom",
+            "east": "stnc:frame",
+            "north": "stnc:nuclear_matter_centrifuge",
+            "south": "stnc:nc_frame",
+            "up": "stnc:nc_frame_top",
+            "west": "stnc:frame"
+        }
     }
 }

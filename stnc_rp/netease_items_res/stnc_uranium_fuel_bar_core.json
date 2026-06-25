@@ -1,0 +1,11 @@
+{
+    "format_version": "1.10",
+    "minecraft:item": {
+        "components": {
+            "minecraft:icon": "stnc:uranium_fuel_bar_core"
+        },
+        "description": {
+            "identifier": "stnc:uranium_fuel_bar_core"
+        }
+    }
+}

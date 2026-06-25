@@ -2,8 +2,8 @@
     "category": [
         {
             "icon": "textures/icon/icon",
-            "labelText": "itemCategory.name.skybluetech",
-            "name": "skybluetech"
+            "labelText": "itemCategory.name.stnc",
+            "name": "stnc"
         }
     ]
 }

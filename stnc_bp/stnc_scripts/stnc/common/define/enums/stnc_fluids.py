@@ -1,0 +1,16 @@
+# coding=utf-8
+from ...dependencies.fluids import Common, Acid
+
+
+class STNCCommon(Common):
+    FLUID_CONCRETE = "stnc:fluid_concrete"
+
+
+class STNCAcid(Acid):
+    ACID_HF = "stnc:matter_acid_hf"
+
+
+class STNCAcidLike(Acid):
+    UF6 = "stnc:matter_uf6"
+    UF6_235 = "stnc:matter_uf6_235"
+    UF6_238 = "stnc:matter_uf6_238"

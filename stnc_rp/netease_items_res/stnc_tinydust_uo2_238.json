@@ -1,0 +1,11 @@
+{
+    "format_version": "1.10",
+    "minecraft:item": {
+        "components": {
+            "minecraft:icon": "stnc:tinydust_uo2_238"
+        },
+        "description": {
+            "identifier": "stnc:tinydust_uo2_238"
+        }
+    }
+}

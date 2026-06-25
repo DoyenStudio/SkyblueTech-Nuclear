@@ -1,0 +1,11 @@
+{
+    "format_version": "1.10",
+    "minecraft:item": {
+        "components": {
+            "minecraft:icon": "stnc:fluid_concrete_bucket"
+        },
+        "description": {
+            "identifier": "stnc:fluid_concrete_bucket"
+        }
+    }
+}

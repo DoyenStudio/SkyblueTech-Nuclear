@@ -16,15 +16,27 @@ RegisterFluidTexture = texture_module.RegisterFluidTexture
 
 
 _STNC_FLUID_TEXTURES = (
-    ("stnc:fluid_concrete", "textures/fluid/basic_water_static", (0, 0, 0)),
+    ("stnc:fluid_concrete", "textures/fluid/gray_molten_metal_still", (128, 128, 128)),
     (
         "stnc:flowing_fluid_concrete",
-        "textures/fluid/basic_water_flowing",
-        (0, 0, 0),
+        "textures/fluid/gray_molten_metal_still",
+        (128, 128, 128),
     ),
-    ("stnc:matter_uf6", "textures/fluid/basic_water_static", (0, 0, 0)),
+    ("stnc:matter_uf6", "textures/fluid/basic_water_static", (27, 62, 51)),
+    ("stnc:matter_uf6_235", "textures/fluid/basic_water_static", (27, 70, 51)),
+    ("stnc:matter_uf6_238", "textures/fluid/basic_water_static", (27, 57, 51)),
     (
         "stnc:flowing_matter_uf6",
+        "textures/fluid/basic_water_flowing",
+        (27, 62, 51),
+    ),
+    (
+        "stnc:flowing_matter_uf6_235",
+        "textures/fluid/basic_water_flowing",
+        (27, 70, 51),
+    ),
+    (
+        "stnc:flowing_matter_uf6_238",
         "textures/fluid/basic_water_flowing",
         (27, 57, 51),
     ),

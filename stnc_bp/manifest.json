@@ -1,39 +1,27 @@
 {
     "format_version": 1,
     "header": {
-        "description": "",
-        "name": "",
-        "uuid": "1835296c-0ddd-48a6-82b3-4894a972d7a5",
-        "version": [
-            1,
-            0,
-            0
-        ],
         "min_engine_version": [
             1,
             18,
             0
-        ]
+        ],
+        "uuid": "85d9333f-1400-4f9a-8fe5-4c6dbe0f0c67",
+        "version": [
+            0,
+            0,
+            1
+        ],
+        "name": "STNCDataPack"
     },
     "modules": [
         {
-            "description": "",
             "type": "data",
-            "uuid": "28b22c7a-00fd-49f8-ba41-ef8cef43f614",
+            "uuid": "827a70b2-0e8c-469e-a0eb-3893b6b722d7",
             "version": [
-                1,
                 0,
-                0
-            ]
-        }
-    ],
-    "dependencies": [
-        {
-            "uuid": "d67ff67d-a159-492c-a008-df960450a3df",
-            "version": [
-                1,
                 0,
-                0
+                1
             ]
         }
     ]

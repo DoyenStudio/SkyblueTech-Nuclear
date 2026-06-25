@@ -1,0 +1,252 @@
+{
+    "compact_reactor_vessel_ui": {
+        "type": "panel",
+        "controls": [
+            {
+                "flying_item_renderer@common.flying_item_renderer": {
+                    "layer": 11,
+                    "size": [
+                        0,
+                        0
+                    ]
+                }
+            },
+            {
+                "container_gamepad_helpers@common.container_gamepad_helpers": {
+                    "layer": 3
+                }
+            },
+            {
+                "selected_item_details_factory@common.selected_item_details_factory": {
+                    "layer": 4,
+                    "size": [
+                        0,
+                        0
+                    ]
+                }
+            },
+            {
+                "item_lock_notification_factory@common.item_lock_notification_factory": {}
+            },
+            {
+                "root_panel@common.root_panel": {
+                    "controls": [
+                        {
+                            "bg@common.dialog_background_opaque": {
+                                "controls": [
+                                    {
+                                        "inventory_selected_icon_button@common.inventory_selected_icon_button": {}
+                                    },
+                                    {
+                                        "gamepad_cursor_button@common.gamepad_cursor_button": {
+                                            "visible": true
+                                        }
+                                    },
+                                    {
+                                        "close@common.close_button": {}
+                                    },
+                                    {
+                                        "main": {
+                                            "type": "panel",
+                                            "controls": [
+                                                {
+                                                    "machine_label": {
+                                                        "type": "label",
+                                                        "anchor_from": "top_middle",
+                                                        "anchor_to": "top_middle",
+                                                        "offset": [
+                                                            0.0,
+                                                            4.0
+                                                        ],
+                                                        "font_scale_factor": 1.4,
+                                                        "font_type": "default",
+                                                        "shadow": true,
+                                                        "text": "小型抗辐射反应釜",
+                                                        "text_alignment": "center"
+                                                    }
+                                                },
+                                                {
+                                                    "upgrader@SkybluePanelLib.UpgradeSlots": {
+                                                        "offset": [
+                                                            106,
+                                                            -57
+                                                        ]
+                                                    }
+                                                },
+                                                {
+                                                    "power_bar@SkybluePanelLib.PowerBar": {
+                                                        "layer": 0,
+                                                        "offset": [
+                                                            "-42%+0px",
+                                                            "-20%+0px"
+                                                        ]
+                                                    }
+                                                },
+                                                {
+                                                    "recipe_check_btn@SkybluePanelLib.recipe_check_btn": {
+                                                        "offset": [
+                                                            71,
+                                                            0
+                                                        ]
+                                                    }
+                                                },
+                                                {
+                                                    "progress@SkybluePanelLib.ProgressBar": {
+                                                        "offset": [
+                                                            0,
+                                                            -40
+                                                        ],
+                                                        "size": [
+                                                            30,
+                                                            20
+                                                        ]
+                                                    }
+                                                },
+                                                {
+                                                    "input_fluid1@SkybluePanelLib.FluidDisplay": {
+                                                        "$text_visible": false,
+                                                        "offset": [
+                                                            -44,
+                                                            -60
+                                                        ],
+                                                        "size": [
+                                                            18,
+                                                            40
+                                                        ]
+                                                    }
+                                                },
+                                                {
+                                                    "input_fluid2@SkybluePanelLib.FluidDisplay": {
+                                                        "$text_visible": false,
+                                                        "offset": [
+                                                            -44,
+                                                            -20
+                                                        ],
+                                                        "size": [
+                                                            18,
+                                                            40
+                                                        ]
+                                                    }
+                                                },
+                                                {
+                                                    "input_fluid3@SkybluePanelLib.FluidDisplay": {
+                                                        "$text_visible": false,
+                                                        "offset": [
+                                                            -26,
+                                                            -49
+                                                        ],
+                                                        "size": [
+                                                            18,
+                                                            62
+                                                        ]
+                                                    }
+                                                },
+                                                {
+                                                    "input_slot@netease_container.slot_stack": {
+                                                        "offset": [
+                                                            -26,
+                                                            -9
+                                                        ]
+                                                    }
+                                                },
+                                                {
+                                                    "output_fluid1@SkybluePanelLib.FluidDisplay": {
+                                                        "$text_visible": false,
+                                                        "offset": [
+                                                            26,
+                                                            -60
+                                                        ],
+                                                        "size": [
+                                                            18,
+                                                            40
+                                                        ]
+                                                    }
+                                                },
+                                                {
+                                                    "output_fluid2@SkybluePanelLib.FluidDisplay": {
+                                                        "$text_visible": false,
+                                                        "offset": [
+                                                            26,
+                                                            -20
+                                                        ],
+                                                        "size": [
+                                                            18,
+                                                            40
+                                                        ]
+                                                    }
+                                                },
+                                                {
+                                                    "output_fluid3@SkybluePanelLib.FluidDisplay": {
+                                                        "$text_visible": false,
+                                                        "offset": [
+                                                            44,
+                                                            -49
+                                                        ],
+                                                        "size": [
+                                                            18,
+                                                            62
+                                                        ]
+                                                    }
+                                                },
+                                                {
+                                                    "output_slot@netease_container.slot_stack": {
+                                                        "$slot_index": 1,
+                                                        "offset": [
+                                                            44,
+                                                            -9
+                                                        ]
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    {
+                                        "backpack@SkybluePanelLib.player_backpack": {
+                                            "offset": [
+                                                0,
+                                                46
+                                            ]
+                                        }
+                                    },
+                                    {
+                                        "left_sections@SkybluePanelLib.simple_panel_left_sections": {
+                                            "anchor_from": "top_left",
+                                            "anchor_to": "top_right",
+                                            "layer": 4,
+                                            "offset": [
+                                                -2,
+                                                0
+                                            ]
+                                        }
+                                    },
+                                    {
+                                        "ex_panel": {
+                                            "type": "panel",
+                                            "anchor_from": "top_middle",
+                                            "anchor_to": "top_middle",
+                                            "size": [
+                                                "default",
+                                                "56%+0px"
+                                            ],
+                                            "layer": 1
+                                        }
+                                    }
+                                ],
+                                "layer": 0
+                            }
+                        }
+                    ],
+                    "layer": 0,
+                    "size": [
+                        180,
+                        200
+                    ]
+                }
+            }
+        ]
+    },
+    "main@common.inventory_screen_common": {
+        "$screen_content": "CompactReactorVesselUI.compact_reactor_vessel_ui"
+    },
+    "namespace": "CompactReactorVesselUI"
+}

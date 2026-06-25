@@ -211,6 +211,23 @@
             0
         ]
     },
+    "slot_stack": {
+        "type": "stack_panel",
+        "$slot_index": 0,
+        "collection_name": "netease_container",
+        "size": [
+            18.0,
+            18.0
+        ],
+        "layer": 1,
+        "controls": [
+            {
+                "slot@netease_container.custom_grid_item": {
+                    "collection_index": "$slot_index"
+                }
+            }
+        ]
+    },
     "test_collection": {
         "type": "stack_panel",
         "size": [

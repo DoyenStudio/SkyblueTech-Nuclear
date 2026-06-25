@@ -1,0 +1,221 @@
+{
+    "compact_reactor_vessel_recipes": {
+        "type": "panel",
+        "size": [
+            180.0,
+            88.0
+        ],
+        "layer": 1,
+        "controls": [
+            {
+                "bg": {
+                    "type": "image",
+                    "nineslice_size": [
+                        2.0,
+                        2.0,
+                        2.0,
+                        2.0
+                    ],
+                    "texture": "textures/ui/rect_panel_bg"
+                }
+            },
+            {
+                "slot0@SkybluePanelLib.item_displayer": {
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        52,
+                        60
+                    ]
+                }
+            },
+            {
+                "fluid0@SkybluePanelLib.FluidDisplay": {
+                    "$text_visible": false,
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        32,
+                        8
+                    ],
+                    "size": [
+                        20,
+                        36
+                    ]
+                }
+            },
+            {
+                "fluid1@SkybluePanelLib.FluidDisplay": {
+                    "$text_visible": false,
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        32,
+                        44
+                    ],
+                    "size": [
+                        20,
+                        36
+                    ]
+                }
+            },
+            {
+                "fluid2@SkybluePanelLib.FluidDisplay": {
+                    "$text_visible": false,
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        52,
+                        8
+                    ],
+                    "size": [
+                        20,
+                        52
+                    ]
+                }
+            },
+            {
+                "progress@SkybluePanelLib.ProgressBar": {
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        72,
+                        34
+                    ]
+                }
+            },
+            {
+                "slot1@SkybluePanelLib.item_displayer": {
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        128,
+                        60
+                    ]
+                }
+            },
+            {
+                "fluid3@SkybluePanelLib.FluidDisplay": {
+                    "$text_visible": false,
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        108,
+                        8
+                    ],
+                    "size": [
+                        20,
+                        36
+                    ]
+                }
+            },
+            {
+                "fluid4@SkybluePanelLib.FluidDisplay": {
+                    "$text_visible": false,
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        108,
+                        44
+                    ],
+                    "size": [
+                        20,
+                        36
+                    ]
+                }
+            },
+            {
+                "fluid5@SkybluePanelLib.FluidDisplay": {
+                    "$text_visible": false,
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        128,
+                        8
+                    ],
+                    "size": [
+                        20,
+                        52
+                    ]
+                }
+            }
+        ]
+    },
+    "main": {
+        "type": "screen"
+    },
+    "namespace": "RecipeCheckerLib",
+    "nuclear_matter_centrifuge_recipes": {
+        "type": "panel",
+        "size": [
+            180.0,
+            80.0
+        ],
+        "layer": 1,
+        "controls": [
+            {
+                "bg": {
+                    "type": "image",
+                    "nineslice_size": [
+                        2.0,
+                        2.0,
+                        2.0,
+                        2.0
+                    ],
+                    "texture": "textures/ui/rect_panel_bg"
+                }
+            },
+            {
+                "progress@SkybluePanelLib.ProgressBar": {
+                    "offset": [
+                        0,
+                        0
+                    ],
+                    "size": [
+                        30,
+                        20
+                    ]
+                }
+            },
+            {
+                "fluid0@SkybluePanelLib.FluidDisplay": {
+                    "$text_visible": false,
+                    "offset": [
+                        -32,
+                        0
+                    ],
+                    "size": [
+                        36,
+                        52
+                    ]
+                }
+            },
+            {
+                "fluid1@SkybluePanelLib.FluidDisplay": {
+                    "$text_visible": false,
+                    "offset": [
+                        32,
+                        -16
+                    ],
+                    "size": [
+                        36,
+                        32
+                    ]
+                }
+            },
+            {
+                "fluid2@SkybluePanelLib.FluidDisplay": {
+                    "$text_visible": false,
+                    "offset": [
+                        32,
+                        16
+                    ],
+                    "size": [
+                        36,
+                        32
+                    ]
+                }
+            }
+        ]
+    }
+}
