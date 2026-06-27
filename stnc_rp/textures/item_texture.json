@@ -2,37 +2,37 @@
     "resource_pack_name": "skybluetech_nuclear",
     "texture_data": {
         "stnc:antinuclear_plate": {
-            "textures": "textures/item/plates/antinuclear_plate"
+            "textures": "textures/stnc/item/plates/antinuclear_plate"
         },
         "stnc:fluid_concrete_bucket": {
-            "textures": "textures/item/buckets/fluid_concrete_bucket"
+            "textures": "textures/stnc/item/buckets/fluid_concrete_bucket"
         },
         "stnc:gypsum_dust": {
-            "textures": "textures/item/dusts/gypsum_dust"
+            "textures": "textures/stnc/item/dusts/gypsum_dust"
         },
         "stnc:tinydust_uo2_235": {
-            "textures": "textures/item/tinydust_uo2_235"
+            "textures": "textures/stnc/item/tinydust_uo2_235"
         },
         "stnc:tinydust_uo2_238": {
-            "textures": "textures/item/tinydust_uo2_238"
+            "textures": "textures/stnc/item/tinydust_uo2_238"
         },
         "stnc:uranium_fuel_bar_core": {
-            "textures": "textures/item/uranium_fuel_bar_core"
+            "textures": "textures/stnc/item/uranium_fuel_bar_core"
         },
         "stnc:uranium_fuel_bar": {
-            "textures": "textures/item/uranium_fuel_bar"
+            "textures": "textures/stnc/item/uranium_fuel_bar"
         },
         "stnc:hazmat_boots": {
-            "textures": "textures/item/armor/hazmat_boots"
+            "textures": "textures/stnc/item/armor/hazmat_boots"
         },
         "stnc:hazmat_gown": {
-            "textures": "textures/item/armor/hazmat_gown"
+            "textures": "textures/stnc/item/armor/hazmat_gown"
         },
         "stnc:hazmat_mask": {
-            "textures": "textures/item/armor/hazmat_mask"
+            "textures": "textures/stnc/item/armor/hazmat_mask"
         },
         "stnc:hazmat_pants": {
-            "textures": "textures/item/armor/hazmat_pants"
+            "textures": "textures/stnc/item/armor/hazmat_pants"
         }
     },
     "texture_name": "atlas.items"

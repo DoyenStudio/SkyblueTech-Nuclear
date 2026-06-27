@@ -3,34 +3,52 @@
     "texture_data": {
         "stnc:basic_water_flowing": {
             "quad": 1,
-            "textures": "textures/fluid/basic_water_flowing"
+            "textures": "textures/stnc/fluid/basic_water_flowing"
         },
         "stnc:basic_water_static": {
-            "textures": "textures/fluid/basic_water_static"
+            "textures": "textures/stnc/fluid/basic_water_static"
         },
         "stnc:compact_reactor_vessel_front": {
-            "textures": "textures/machines/compact_reactor_vessel_front"
+            "textures": "textures/stnc/machines/compact_reactor_vessel_front"
         },
         "stnc:compact_reactor_vessel_front_active": {
-            "textures": "textures/machines/flipbook_textures/compact_reactor_vessel_front_active"
+            "textures": "textures/stnc/machines/flipbook_textures/compact_reactor_vessel_front_active"
+        },
+        "stnc:fission_reactor_controller": {
+            "textures": "textures/stnc/machines/fission_reactor_controller"
+        },
+        "stnc:fission_reactor_fluid_io1": {
+            "textures": "textures/stnc/interfaces/fission_reactor_fluid_io1"
+        },
+        "stnc:fission_reactor_frame": {
+            "textures": "textures/stnc/blocks/fission_reactor_frame"
+        },
+        "stnc:fission_reactor_item_io1": {
+            "textures": "textures/stnc/interfaces/fission_reactor_item_io1"
+        },
+        "stnc:fission_reactor_item_io2": {
+            "textures": "textures/stnc/interfaces/fission_reactor_item_io2"
         },
         "stnc:frame": {
-            "textures": "textures/machines/frame"
+            "textures": "textures/stnc/machines/frame"
+        },
+        "stnc:hardened_reactor_glass": {
+            "textures": "textures/stnc/blocks/hardened_reactor_glass"
         },
         "stnc:nc_frame": {
-            "textures": "textures/machines/nc_frame"
+            "textures": "textures/stnc/machines/nc_frame"
         },
         "stnc:nc_frame_bottom": {
-            "textures": "textures/machines/nc_frame_bottom"
+            "textures": "textures/stnc/machines/nc_frame_bottom"
         },
         "stnc:nc_frame_top": {
-            "textures": "textures/machines/nc_frame_top"
+            "textures": "textures/stnc/machines/nc_frame_top"
         },
         "stnc:nuclear_matter_centrifuge_front": {
-            "textures": "textures/machines/nuclear_matter_centrifuge_front"
+            "textures": "textures/stnc/machines/nuclear_matter_centrifuge_front"
         },
         "stnc:nuclear_matter_centrifuge_front_active": {
-            "textures": "textures/machines/flipbook_textures/nuclear_matter_centrifuge_front_active"
+            "textures": "textures/stnc/machines/flipbook_textures/nuclear_matter_centrifuge_front_active"
         }
     },
     "texture_name": "atlas.terrain"
