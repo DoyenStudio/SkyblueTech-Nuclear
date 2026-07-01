@@ -1,3 +1,4 @@
+craftingScreen.tab.stnc=蔚蓝科技 · 核电工艺
 itemCategory.name.stnc=蔚蓝科技 · 核电工艺
 item.stnc:antinuclear_plate.name=防辐射板
 item.stnc:fluid_concrete_bucket.name=液态混凝土桶
@@ -29,3 +30,8 @@ tile.stnc:hardened_reactor_glass.name=硬化反应堆玻璃
 tile.stnc:fission_reactor_fluid_io1.name=裂变反应堆冷却液输入口
 tile.stnc:fission_reactor_item_io1.name=裂变反应堆燃料棒输入口
 tile.stnc:fission_reactor_item_io2.name=裂变反应堆燃料棒输出口
+tile.stnc:fr_coolant_column.name=裂变反应堆冷却液柱
+tile.stnc:fr_fuel_column.name=裂变反应堆燃料棒柱
+tile.stnc:fr_heat_spreader.name=裂变反应堆热扩散柱
+tile.stnc:fr_neutron_reflector_col.name=裂变反应堆中子反射柱
+tile.stnc:fission_reactor_fluid_io2.name=裂变反应堆冷却液输出口

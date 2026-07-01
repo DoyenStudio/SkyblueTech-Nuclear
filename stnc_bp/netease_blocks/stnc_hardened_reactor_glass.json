@@ -1,0 +1,25 @@
+{
+    "format_version": "1.21.70",
+    "minecraft:block": {
+        "components": {
+            "minecraft:destructible_by_mining": {
+                "seconds_to_destroy": 3.0
+            },
+            "tag:minecraft:is_pickaxe_item_destructible": {},
+            "tag:minecraft:iron_tier_destructible": {},
+            "minecraft:geometry": {
+                "identifier": "minecraft:geometry.full_block"
+            },
+            "minecraft:material_instances": {
+                "*": {
+                    "render_method": "alpha_test_single_sided",
+                    "texture": "stnc:hardened_reactor_glass"
+                }
+            }
+        },
+        "description": {
+            "category": "stnc",
+            "identifier": "stnc:hardened_reactor_glass"
+        }
+    }
+}

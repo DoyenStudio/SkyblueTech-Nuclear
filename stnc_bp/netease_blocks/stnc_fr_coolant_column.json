@@ -1,0 +1,10 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:block": {
+        "components": {},
+        "description": {
+            "category": "stnc",
+            "identifier": "stnc:fr_coolant_column"
+        }
+    }
+}
