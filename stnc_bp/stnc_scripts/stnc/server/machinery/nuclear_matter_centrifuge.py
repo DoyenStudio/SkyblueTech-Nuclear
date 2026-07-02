@@ -8,7 +8,11 @@ from ...common.machinery_def.nuclear_matter_centrifuge import (
     MAX_OUTPUT_FLUID_1_VOLUME,
     MAX_OUTPUT_FLUID_2_VOLUME,
 )
-from .basic import RegisterMachine, Processor, MultiFluidContainer
+from ..dependencies.machinery.basic import (
+    RegisterMachine,
+    Processor,
+    MultiFluidContainer,
+)
 
 
 @RegisterMachine

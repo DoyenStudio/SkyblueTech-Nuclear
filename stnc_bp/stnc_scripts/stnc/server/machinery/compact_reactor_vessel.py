@@ -6,7 +6,11 @@ from ...common.machinery_def.compact_reactor_vessel import (
     STORE_RF_MAX,
     MAX_FLUID_VOLUMES,
 )
-from .basic import RegisterMachine, Processor, MultiFluidContainer
+from ..dependencies.machinery.basic import (
+    RegisterMachine,
+    Processor,
+    MultiFluidContainer,
+)
 
 
 @RegisterMachine
