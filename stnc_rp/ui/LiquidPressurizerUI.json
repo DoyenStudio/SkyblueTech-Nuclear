@@ -1,0 +1,212 @@
+{
+    "liquid_pressurizer_ui": {
+        "type": "panel",
+        "controls": [
+            {
+                "flying_item_renderer@common.flying_item_renderer": {
+                    "layer": 11,
+                    "size": [
+                        0,
+                        0
+                    ]
+                }
+            },
+            {
+                "container_gamepad_helpers@common.container_gamepad_helpers": {
+                    "layer": 3
+                }
+            },
+            {
+                "selected_item_details_factory@common.selected_item_details_factory": {
+                    "layer": 4,
+                    "size": [
+                        0,
+                        0
+                    ]
+                }
+            },
+            {
+                "item_lock_notification_factory@common.item_lock_notification_factory": {}
+            },
+            {
+                "root_panel@common.root_panel": {
+                    "controls": [
+                        {
+                            "bg@common.dialog_background_opaque": {
+                                "controls": [
+                                    {
+                                        "upgraders@SkybluePanelLib.UpgradeSlots": {
+                                            "$slot0": 0,
+                                            "$slot1": 1,
+                                            "$slot2": 2,
+                                            "$slot3": 3,
+                                            "anchor_from": "top_right",
+                                            "anchor_to": "top_left"
+                                        }
+                                    },
+                                    {
+                                        "inventory_selected_icon_button@common.inventory_selected_icon_button": {}
+                                    },
+                                    {
+                                        "gamepad_cursor_button@common.gamepad_cursor_button": {
+                                            "visible": true
+                                        }
+                                    },
+                                    {
+                                        "close@common.close_button": {}
+                                    },
+                                    {
+                                        "main": {
+                                            "type": "panel",
+                                            "controls": [
+                                                {
+                                                    "machine_label": {
+                                                        "type": "label",
+                                                        "anchor_from": "top_middle",
+                                                        "anchor_to": "top_middle",
+                                                        "offset": [
+                                                            0.0,
+                                                            4.0
+                                                        ],
+                                                        "font_scale_factor": 1.4,
+                                                        "font_type": "default",
+                                                        "shadow": true,
+                                                        "text": "增压泵",
+                                                        "text_alignment": "center"
+                                                    }
+                                                },
+                                                {
+                                                    "fluid_display@SkybluePanelLib.FluidDisplay": {
+                                                        "layer": 0,
+                                                        "offset": [
+                                                            8,
+                                                            -32
+                                                        ],
+                                                        "size": [
+                                                            140,
+                                                            64
+                                                        ]
+                                                    }
+                                                },
+                                                {
+                                                    "power_bar@SkybluePanelLib.PowerBar": {
+                                                        "layer": 0,
+                                                        "offset": [
+                                                            "-42%+0px",
+                                                            "-20%+0px"
+                                                        ]
+                                                    }
+                                                },
+                                                {
+                                                    "target_tip": {
+                                                        "type": "label",
+                                                        "offset": [
+                                                            -34.0,
+                                                            -72.0
+                                                        ],
+                                                        "size": [
+                                                            54.0,
+                                                            "default"
+                                                        ],
+                                                        "color": [
+                                                            0.3137254901960784,
+                                                            0.3137254901960784,
+                                                            0.3137254901960784
+                                                        ],
+                                                        "font_scale_factor": 0.9999999999999999,
+                                                        "font_type": "default",
+                                                        "text": "未知状态"
+                                                    }
+                                                },
+                                                {
+                                                    "rate_tip": {
+                                                        "type": "label",
+                                                        "offset": [
+                                                            12.0,
+                                                            -72.0
+                                                        ],
+                                                        "color": [
+                                                            0.3137254901960784,
+                                                            0.3137254901960784,
+                                                            0.3137254901960784
+                                                        ],
+                                                        "font_scale_factor": 0.9999999999999999,
+                                                        "font_type": "default",
+                                                        "text": "泵送速率"
+                                                    }
+                                                },
+                                                {
+                                                    "rate_label": {
+                                                        "type": "label",
+                                                        "offset": [
+                                                            54.0,
+                                                            -72.0
+                                                        ],
+                                                        "size": [
+                                                            48.0,
+                                                            "default"
+                                                        ],
+                                                        "color": [
+                                                            0.3137254901960784,
+                                                            0.3137254901960784,
+                                                            0.3137254901960784
+                                                        ],
+                                                        "font_scale_factor": 0.9999999999999999,
+                                                        "font_type": "unicode",
+                                                        "text": "999.9mB/t",
+                                                        "text_alignment": "right"
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    {
+                                        "backpack@SkybluePanelLib.player_backpack": {
+                                            "offset": [
+                                                0,
+                                                46
+                                            ]
+                                        }
+                                    },
+                                    {
+                                        "left_sections@SkybluePanelLib.simple_panel_left_sections": {
+                                            "anchor_from": "top_left",
+                                            "anchor_to": "top_right",
+                                            "layer": 4,
+                                            "offset": [
+                                                -2,
+                                                0
+                                            ]
+                                        }
+                                    },
+                                    {
+                                        "ex_panel": {
+                                            "type": "panel",
+                                            "anchor_from": "top_middle",
+                                            "anchor_to": "top_middle",
+                                            "size": [
+                                                "default",
+                                                "56%+0px"
+                                            ],
+                                            "layer": 1
+                                        }
+                                    }
+                                ],
+                                "layer": 0
+                            }
+                        }
+                    ],
+                    "layer": 0,
+                    "size": [
+                        180,
+                        200
+                    ]
+                }
+            }
+        ]
+    },
+    "main@common.inventory_screen_common": {
+        "$screen_content": "LiquidPressurizerUI.liquid_pressurizer_ui"
+    },
+    "namespace": "LiquidPressurizerUI"
+}

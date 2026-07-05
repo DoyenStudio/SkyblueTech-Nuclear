@@ -80,6 +80,9 @@
         "stnc:hardened_reactor_glass": {
             "textures": "textures/stnc/blocks/hardened_reactor_glass"
         },
+        "stnc:liquid_pressurizer": {
+            "textures": "textures/stnc/models/liquid_pressurizer_texture"
+        },
         "stnc:nc_frame": {
             "textures": "textures/stnc/machines/nc_frame"
         },
@@ -94,6 +97,9 @@
         },
         "stnc:nuclear_matter_centrifuge_front_active": {
             "textures": "textures/stnc/machines/flipbook_textures/nuclear_matter_centrifuge_front_active"
+        },
+        "stnc:pipe_pressurized": {
+            "textures": "textures/stnc/transmitters/pipe_pressurized"
         }
     },
     "texture_name": "atlas.terrain"

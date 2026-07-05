@@ -1,0 +1,11 @@
+# coding=utf-8
+K_TARGET_STATE = "stnc:target_state"
+K_PUMP_RATE = "stnc:pump_rate"
+
+STATE_NO_TARGET = 0
+STATE_IDLE = 1
+STATE_WORKING = 2
+
+STORE_RF_MAX = 8000
+MAX_FLUID_VOLUME = 16000
+PUMP_VOLUME_PER_TICK = 16000.0

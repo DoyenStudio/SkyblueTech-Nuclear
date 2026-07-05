@@ -1,0 +1,11 @@
+{
+    "groups": [
+        {
+            "group_name": "itemGroup.stnc.pipe",
+            "icon": "stnc:pipe_pressurized",
+            "list": [
+                "stnc:pipe_pressurized"
+            ]
+        }
+    ]
+}

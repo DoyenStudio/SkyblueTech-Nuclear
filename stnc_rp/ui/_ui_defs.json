@@ -4,6 +4,7 @@
         "ui/FissionReactorUI.json",
         "ui/FluidInputInterfaceUI.json",
         "ui/FluidOutputInterfaceUI.json",
+        "ui/LiquidPressurizerUI.json",
         "ui/netease_container.json",
         "ui/NuclearMatterCentrifugeUI.json",
         "ui/RecipeCheckerLib.json",

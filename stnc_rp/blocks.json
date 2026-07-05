@@ -127,6 +127,9 @@
     "stnc:hardened_reactor_glass": {
         "textures": "stnc:hardened_reactor_glass"
     },
+    "stnc:liquid_pressurizer": {
+        "sound": "iron"
+    },
     "stnc:matter_acid_hf": {
         "blockshape": "water",
         "textures": {
@@ -168,6 +171,10 @@
             "up": "stnc:nc_frame_top",
             "west": "stnc:frame"
         }
+    },
+    "stnc:pipe_pressurized": {
+        "sound": "iron"
+    },
     "stnc:steam": {
         "blockshape": "water",
         "textures": {
