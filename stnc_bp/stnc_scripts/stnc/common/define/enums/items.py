@@ -9,3 +9,4 @@ class STNCItems(SimpleEnum):
     TINYDUST_UO2_238 = "stnc:tinydust_uo2_238"
     URANIUM_FUEL_BAR_CORE = "stnc:uranium_fuel_bar_core"
     URANIUM_FUEL_BAR = "stnc:uranium_fuel_bar"
+    URANIUM_FUEL_BAR_DEPLETED = "stnc:uranium_fuel_bar_depleted"

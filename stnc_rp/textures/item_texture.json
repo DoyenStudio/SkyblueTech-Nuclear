@@ -22,6 +22,9 @@
         "stnc:uranium_fuel_bar": {
             "textures": "textures/stnc/item/uranium_fuel_bar"
         },
+        "stnc:uranium_fuel_bar_depleted": {
+            "textures": "textures/stnc/item/uranium_fuel_bar_depleted"
+        },
         "stnc:hazmat_boots": {
             "textures": "textures/stnc/item/armor/hazmat_boots"
         },
