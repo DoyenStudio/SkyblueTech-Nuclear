@@ -1,9 +1,13 @@
 # coding=utf-8
-from ...dependencies.fluids import Common, Acid
+from ...dependencies.fluids import Common, CommonGas, Acid
 
 
 class STNCCommon(Common):
     FLUID_CONCRETE = "stnc:fluid_concrete"
+
+
+class STNCCommonGas(CommonGas):
+    STEAM = "stnc:steam"
 
 
 class STNCAcid(Acid):

@@ -1,0 +1,656 @@
+{
+    "fission_reactor_ui": {
+        "type": "panel",
+        "controls": [
+            {
+                "flying_item_renderer@common.flying_item_renderer": {
+                    "layer": 11,
+                    "size": [
+                        0,
+                        0
+                    ]
+                }
+            },
+            {
+                "container_gamepad_helpers@common.container_gamepad_helpers": {
+                    "layer": 3
+                }
+            },
+            {
+                "selected_item_details_factory@common.selected_item_details_factory": {
+                    "layer": 4,
+                    "size": [
+                        0,
+                        0
+                    ]
+                }
+            },
+            {
+                "item_lock_notification_factory@common.item_lock_notification_factory": {
+                    "offset": [
+                        -1,
+                        0
+                    ]
+                }
+            },
+            {
+                "root_panel@common.root_panel": {
+                    "controls": [
+                        {
+                            "bg_lower@common.dialog_background_opaque": {
+                                "anchor_from": "bottom_middle",
+                                "anchor_to": "bottom_middle",
+                                "controls": [
+                                    {
+                                        "inventory_selected_icon_button@common.inventory_selected_icon_button": {}
+                                    },
+                                    {
+                                        "gamepad_cursor_button@common.gamepad_cursor_button": {
+                                            "visible": true
+                                        }
+                                    },
+                                    {
+                                        "backpack@SkybluePanelLib.player_backpack": {
+                                            "anchor_from": "bottom_middle",
+                                            "anchor_to": "bottom_middle",
+                                            "offset": [
+                                                0,
+                                                -2
+                                            ]
+                                        }
+                                    },
+                                    {
+                                        "left_sections@SkybluePanelLib.simple_panel_left_sections": {
+                                            "anchor_from": "top_left",
+                                            "anchor_to": "top_right",
+                                            "layer": 4,
+                                            "offset": [
+                                                -2,
+                                                0
+                                            ]
+                                        }
+                                    }
+                                ],
+                                "layer": 0,
+                                "size": [
+                                    180,
+                                    "100%+-122px"
+                                ]
+                            }
+                        },
+                        {
+                            "bg_upper@common.dialog_background_opaque": {
+                                "anchor_from": "top_middle",
+                                "anchor_to": "top_middle",
+                                "controls": [
+                                    {
+                                        "close@common.close_button": {
+                                            "size": [
+                                                16,
+                                                16
+                                            ]
+                                        }
+                                    },
+                                    {
+                                        "main": {
+                                            "type": "panel",
+                                            "controls": [
+                                                {
+                                                    "reactor_view_board": {
+                                                        "type": "image",
+                                                        "anchor_from": "top_right",
+                                                        "anchor_to": "top_right",
+                                                        "offset": [
+                                                            -6.0,
+                                                            16.0
+                                                        ],
+                                                        "size": [
+                                                            160.0,
+                                                            102.0
+                                                        ],
+                                                        "layer": 1,
+                                                        "nineslice_size": [
+                                                            1.0,
+                                                            1.0,
+                                                            1.0,
+                                                            1.0
+                                                        ],
+                                                        "texture": "textures/ui/bg_frame_slim",
+                                                        "controls": [
+                                                            {
+                                                                "machine_label": {
+                                                                    "type": "label",
+                                                                    "anchor_from": "top_left",
+                                                                    "anchor_to": "bottom_left",
+                                                                    "offset": [
+                                                                        0.0,
+                                                                        -2.0
+                                                                    ],
+                                                                    "color": [
+                                                                        0.3137254901960784,
+                                                                        0.3137254901960784,
+                                                                        0.3137254901960784
+                                                                    ],
+                                                                    "font_type": "default",
+                                                                    "text": "裂变反应堆结构视图",
+                                                                    "text_alignment": "center"
+                                                                }
+                                                            },
+                                                            {
+                                                                "scroll_view@common.scrolling_panel": {
+                                                                    "$background_nine_slice_buttom": 0,
+                                                                    "$background_nine_slice_left": 0,
+                                                                    "$background_nine_slice_right": 0,
+                                                                    "$background_nine_slice_top": 0,
+                                                                    "$background_nineslice_size": [
+                                                                        0,
+                                                                        0,
+                                                                        0,
+                                                                        0
+                                                                    ],
+                                                                    "$box_nine_slice_buttom": 0,
+                                                                    "$box_nine_slice_left": 0,
+                                                                    "$box_nine_slice_right": 0,
+                                                                    "$box_nine_slice_top": 0,
+                                                                    "$box_nineslice_size": [
+                                                                        0,
+                                                                        0,
+                                                                        0,
+                                                                        0
+                                                                    ],
+                                                                    "$is_background_nine_slice": false,
+                                                                    "$is_box_nine_slice": false,
+                                                                    "$is_track_nine_slice": false,
+                                                                    "$scroll_background_image_control": "netease_editor_template_namespace.scroll_background_image",
+                                                                    "$scroll_background_texture": "",
+                                                                    "$scroll_bar_left_padding_size|default": [
+                                                                        0,
+                                                                        0
+                                                                    ],
+                                                                    "$scroll_bar_right_padding_size_touch|default": [
+                                                                        0,
+                                                                        0
+                                                                    ],
+                                                                    "$scroll_bar_right_padding_size|default": [
+                                                                        0,
+                                                                        0
+                                                                    ],
+                                                                    "$scroll_box_mouse_image_control": "netease_editor_template_namespace.scroll_box_image",
+                                                                    "$scroll_box_texture": "textures/ui/newTouchScrollBox",
+                                                                    "$scroll_box_touch_image_control": "netease_editor_template_namespace.scroll_box_image",
+                                                                    "$scroll_box_visible|default": false,
+                                                                    "$scroll_size_touch|default": [
+                                                                        4,
+                                                                        "100%+0px"
+                                                                    ],
+                                                                    "$scroll_size|default": [
+                                                                        0,
+                                                                        "100%+0px"
+                                                                    ],
+                                                                    "$scroll_track_image_control": "netease_editor_template_namespace.scroll_track_image",
+                                                                    "$scroll_track_texture": "textures/ui/ScrollRail",
+                                                                    "$scrolling_content": "FissionReactorUI.fission_reactor_view_grid",
+                                                                    "$show_background": true,
+                                                                    "$track_nine_slice_buttom": 0,
+                                                                    "$track_nine_slice_left": 0,
+                                                                    "$track_nine_slice_right": 0,
+                                                                    "$track_nine_slice_top": 0,
+                                                                    "$track_nineslice_size": [
+                                                                        0,
+                                                                        0,
+                                                                        0,
+                                                                        0
+                                                                    ],
+                                                                    "layer": 9,
+                                                                    "offset": [
+                                                                        0,
+                                                                        0
+                                                                    ],
+                                                                    "size": [
+                                                                        "100%+-2px",
+                                                                        "100%+-2px"
+                                                                    ]
+                                                                }
+                                                            }
+                                                        ]
+                                                    }
+                                                },
+                                                {
+                                                    "coolant_display@SkybluePanelLib.FluidDisplay": {
+                                                        "$text_visible": false,
+                                                        "anchor_from": "top_left",
+                                                        "anchor_to": "top_left",
+                                                        "offset": [
+                                                            8,
+                                                            16
+                                                        ],
+                                                        "size": [
+                                                            36,
+                                                            102
+                                                        ]
+                                                    }
+                                                },
+                                                {
+                                                    "coolant_disp_tip": {
+                                                        "type": "label",
+                                                        "anchor_from": "top_left",
+                                                        "anchor_to": "top_left",
+                                                        "offset": [
+                                                            8.0,
+                                                            4.0
+                                                        ],
+                                                        "color": [
+                                                            0.3137254901960784,
+                                                            0.3137254901960784,
+                                                            0.3137254901960784
+                                                        ],
+                                                        "font_type": "default",
+                                                        "text": "冷却液",
+                                                        "text_alignment": "center"
+                                                    }
+                                                },
+                                                {
+                                                    "databoard": {
+                                                        "type": "panel",
+                                                        "anchor_from": "top_left",
+                                                        "anchor_to": "top_left",
+                                                        "offset": [
+                                                            45.0,
+                                                            16.0
+                                                        ],
+                                                        "size": [
+                                                            45.0,
+                                                            100
+                                                        ],
+                                                        "layer": 1,
+                                                        "controls": [
+                                                            {
+                                                                "reactor_temp_tip": {
+                                                                    "type": "label",
+                                                                    "anchor_from": "top_left",
+                                                                    "anchor_to": "top_left",
+                                                                    "color": [
+                                                                        0.3137254901960784,
+                                                                        0.3137254901960784,
+                                                                        0.3137254901960784
+                                                                    ],
+                                                                    "font_type": "default",
+                                                                    "text": "最高堆温",
+                                                                    "text_alignment": "center"
+                                                                }
+                                                            },
+                                                            {
+                                                                "reactor_temperature": {
+                                                                    "type": "label",
+                                                                    "anchor_from": "top_left",
+                                                                    "anchor_to": "top_left",
+                                                                    "offset": [
+                                                                        0.0,
+                                                                        10.0
+                                                                    ],
+                                                                    "color": [
+                                                                        0.3137254901960784,
+                                                                        0.3137254901960784,
+                                                                        0.3137254901960784
+                                                                    ],
+                                                                    "font_type": "default",
+                                                                    "text": "0.0 K",
+                                                                    "text_alignment": "center"
+                                                                }
+                                                            },
+                                                            {
+                                                                "steam_gen_speed_tip": {
+                                                                    "type": "label",
+                                                                    "anchor_from": "top_left",
+                                                                    "anchor_to": "top_left",
+                                                                    "offset": [
+                                                                        0.0,
+                                                                        30.0
+                                                                    ],
+                                                                    "color": [
+                                                                        0.3137254901960784,
+                                                                        0.3137254901960784,
+                                                                        0.3137254901960784
+                                                                    ],
+                                                                    "font_type": "default",
+                                                                    "text": "冷却速率",
+                                                                    "text_alignment": "center"
+                                                                }
+                                                            },
+                                                            {
+                                                                "steam_gen_speed": {
+                                                                    "type": "label",
+                                                                    "anchor_from": "top_left",
+                                                                    "anchor_to": "top_left",
+                                                                    "offset": [
+                                                                        0.0,
+                                                                        40.0
+                                                                    ],
+                                                                    "color": [
+                                                                        0.3137254901960784,
+                                                                        0.3137254901960784,
+                                                                        0.3137254901960784
+                                                                    ],
+                                                                    "font_type": "default",
+                                                                    "text": "0 mB/s",
+                                                                    "text_alignment": "center"
+                                                                }
+                                                            },
+                                                            {
+                                                                "broken_progress_tip": {
+                                                                    "type": "label",
+                                                                    "anchor_from": "top_left",
+                                                                    "anchor_to": "top_left",
+                                                                    "offset": [
+                                                                        0.0,
+                                                                        60.0
+                                                                    ],
+                                                                    "color": [
+                                                                        0.3137254901960784,
+                                                                        0.3137254901960784,
+                                                                        0.3137254901960784
+                                                                    ],
+                                                                    "font_type": "default",
+                                                                    "text": "损坏程度",
+                                                                    "text_alignment": "center"
+                                                                }
+                                                            },
+                                                            {
+                                                                "broken_progress": {
+                                                                    "type": "label",
+                                                                    "anchor_from": "top_left",
+                                                                    "anchor_to": "top_left",
+                                                                    "offset": [
+                                                                        0.0,
+                                                                        70.0
+                                                                    ],
+                                                                    "color": [
+                                                                        0.0,
+                                                                        0.6666666666666666,
+                                                                        0.0
+                                                                    ],
+                                                                    "font_type": "default",
+                                                                    "shadow": true,
+                                                                    "text": "0 %%",
+                                                                    "text_alignment": "center"
+                                                                }
+                                                            }
+                                                        ]
+                                                    }
+                                                },
+                                                {
+                                                    "structure_not_found_tip@SkybluePanelLib.StructureNotFinishedTip": {
+                                                        "size": [
+                                                            "100%+-8px",
+                                                            "100%+-9px"
+                                                        ]
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ],
+                                "layer": 0,
+                                "size": [
+                                    "default",
+                                    122
+                                ]
+                            }
+                        }
+                    ],
+                    "layer": 0,
+                    "size": [
+                        256,
+                        212
+                    ]
+                }
+            }
+        ]
+    },
+    "fission_reactor_view_grid": {
+        "type": "grid",
+        "layer": 1,
+        "collection_name": "fission_reactor_view_grid",
+        "grid_dimension_binding": "#FissionReactorUI.view_gridsize",
+        "grid_dimensions": [
+            10,
+            10
+        ],
+        "grid_item_template": "FissionReactorUI.fission_reactor_view_item",
+        "bindings": [
+            {
+                "binding_condition": "always_when_visible",
+                "binding_name": "#FissionReactorUI.view_gridsize"
+            }
+        ]
+    },
+    "fission_reactor_view_item": {
+        "type": "panel",
+        "size": [
+            20.0,
+            20.0
+        ],
+        "controls": [
+            {
+                "air_img": {
+                    "type": "image",
+                    "layer": 1,
+                    "texture": "textures/stnc/ui/fission_reactor_view_symbols",
+                    "uv": [
+                        0.0,
+                        0.0
+                    ],
+                    "uv_size": [
+                        16.0,
+                        16.0
+                    ],
+                    "bindings": [
+                        {
+                            "binding_name_override": "#visible",
+                            "binding_collection_name": "fission_reactor_view_grid",
+                            "binding_condition": "always",
+                            "binding_type": "collection",
+                            "binding_name": "#FissionReactorUI.cell_air_visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "fuel_img": {
+                    "type": "image",
+                    "layer": 1,
+                    "texture": "textures/stnc/ui/fission_reactor_view_symbols",
+                    "uv": [
+                        16.0,
+                        0.0
+                    ],
+                    "uv_size": [
+                        16.0,
+                        16.0
+                    ],
+                    "bindings": [
+                        {
+                            "binding_name_override": "#visible",
+                            "binding_collection_name": "fission_reactor_view_grid",
+                            "binding_condition": "always",
+                            "binding_type": "collection",
+                            "binding_name": "#FissionReactorUI.cell_fuel_visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "coolant_img": {
+                    "type": "image",
+                    "layer": 1,
+                    "texture": "textures/stnc/ui/fission_reactor_view_symbols",
+                    "uv": [
+                        32.0,
+                        0.0
+                    ],
+                    "uv_size": [
+                        16.0,
+                        16.0
+                    ],
+                    "bindings": [
+                        {
+                            "binding_name_override": "#visible",
+                            "binding_collection_name": "fission_reactor_view_grid",
+                            "binding_condition": "always",
+                            "binding_type": "collection",
+                            "binding_name": "#FissionReactorUI.cell_coolant_visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "neutron_img": {
+                    "type": "image",
+                    "layer": 1,
+                    "texture": "textures/stnc/ui/fission_reactor_view_symbols",
+                    "uv": [
+                        48.0,
+                        0.0
+                    ],
+                    "uv_size": [
+                        16.0,
+                        16.0
+                    ],
+                    "bindings": [
+                        {
+                            "binding_name_override": "#visible",
+                            "binding_collection_name": "fission_reactor_view_grid",
+                            "binding_condition": "always",
+                            "binding_type": "collection",
+                            "binding_name": "#FissionReactorUI.cell_neutron_visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "heat_img": {
+                    "type": "image",
+                    "layer": 1,
+                    "texture": "textures/stnc/ui/fission_reactor_view_symbols",
+                    "uv": [
+                        64.0,
+                        0.0
+                    ],
+                    "uv_size": [
+                        16.0,
+                        16.0
+                    ],
+                    "bindings": [
+                        {
+                            "binding_name_override": "#visible",
+                            "binding_collection_name": "fission_reactor_view_grid",
+                            "binding_condition": "always",
+                            "binding_type": "collection",
+                            "binding_name": "#FissionReactorUI.cell_heat_visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "extra_item_renderer": {
+                    "type": "custom",
+                    "renderer": "inventory_item_renderer",
+                    "size": [
+                        "100%+-2px",
+                        "100%+-2px"
+                    ],
+                    "layer": 2,
+                    "visible": false,
+                    "property_bag": {
+                        "#item_id_aux": 131072
+                    },
+                    "bindings": [
+                        {
+                            "binding_name_override": "#item_id_aux",
+                            "binding_collection_name": "fission_reactor_view_grid",
+                            "binding_condition": "always",
+                            "binding_type": "collection",
+                            "binding_name": "#FissionReactorUI.cell_item_id_aux"
+                        },
+                        {
+                            "binding_name_override": "#visible",
+                            "binding_collection_name": "fission_reactor_view_grid",
+                            "binding_condition": "always",
+                            "binding_type": "collection",
+                            "binding_name": "#FissionReactorUI.cell_item_visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "interact_button@common.button": {
+                    "type": "button",
+                    "$control_alpha": 1.0,
+                    "$default_texture": "",
+                    "$hover_texture": "",
+                    "$is_new_nine_slice": false,
+                    "$label_color": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "$label_font_scale_factor": 1.0,
+                    "$label_font_size": "large",
+                    "$label_layer": 3,
+                    "$label_offset": [
+                        0,
+                        0
+                    ],
+                    "$label_text": "Button",
+                    "$nine_slice_buttom": 0,
+                    "$nine_slice_left": 0,
+                    "$nine_slice_right": 0,
+                    "$nine_slice_top": 0,
+                    "$nineslice_size": [
+                        0,
+                        0,
+                        0,
+                        0
+                    ],
+                    "$pressed_button_name": "#FissionReactorUI.cell_click",
+                    "$pressed_texture": "",
+                    "$texture_layer": 2,
+                    "layer": 2,
+                    "button_mappings": [
+                        {
+                            "to_button_id": "$pressed_button_name",
+                            "from_button_id": "button.menu_select",
+                            "mapping_type": "pressed"
+                        }
+                    ],
+                    "default_control": "default",
+                    "hover_control": "hover",
+                    "is_handle_button_move_event": true,
+                    "pressed_control": "pressed",
+                    "bindings": [
+                        {
+                            "binding_type": "collection_details",
+                            "binding_collection_name": "fission_reactor_view_grid",
+                            "binding_condition": "always_when_visible"
+                        }
+                    ],
+                    "controls": [
+                        {
+                            "default@netease_editor_template_namespace.default": {}
+                        },
+                        {
+                            "hover@netease_editor_template_namespace.hover": {}
+                        },
+                        {
+                            "pressed@netease_editor_template_namespace.pressed": {}
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "main@common.inventory_screen_common": {
+        "$screen_content": "FissionReactorUI.fission_reactor_ui"
+    },
+    "namespace": "FissionReactorUI"
+}

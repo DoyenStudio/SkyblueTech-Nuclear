@@ -1,9 +1,14 @@
 {
     "ui_defs": [
         "ui/CompactReactorVesselUI.json",
+        "ui/FissionReactorUI.json",
+        "ui/FluidInputInterfaceUI.json",
+        "ui/FluidOutputInterfaceUI.json",
         "ui/netease_container.json",
         "ui/NuclearMatterCentrifugeUI.json",
         "ui/RecipeCheckerLib.json",
+        "ui/SingleItemInputInterfaceUI.json",
+        "ui/SingleItemOutputInterfaceUI.json",
         "ui/SkybluePanelLib.json"
     ]
 }

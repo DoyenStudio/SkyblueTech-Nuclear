@@ -12,6 +12,7 @@ item.stnc:tinydust_uo2_238.name=小堆二氧化铀-238粉末
 item.stnc:uranium_fuel_bar.name=铀燃料棒
 item.stnc:uranium_fuel_bar_core.name=铀燃料棒柱芯
 itemGroup.stnc.armor=护甲
+itemGroup.stnc.fission_reactor=裂变反应堆
 tile.stnc:nuclear_matter_centrifuge.name=核工业离心机
 tile.stnc:compact_reactor_vessel.name=小型抗辐射反应釜
 tile.stnc:fluid_concrete.name=液态混凝土

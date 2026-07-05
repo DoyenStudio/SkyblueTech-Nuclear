@@ -12,11 +12,13 @@ define = api.ImportModule(
 )
 
 CategoryType = define.CategoryType
+Recipe = define.Recipe
 MachineRecipe = define.MachineRecipe
 Input = define.Input
 Output = define.Output
 
 __all__ = [
+    "Recipe",
     "CategoryType",
     "MachineRecipe",
     "Input",

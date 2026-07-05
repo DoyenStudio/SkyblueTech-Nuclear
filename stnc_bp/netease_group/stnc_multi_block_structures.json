@@ -1,0 +1,21 @@
+{
+    "groups": [
+        {
+            "group_name": "itemGroup.stnc.fission_reactor",
+            "icon": "stnc:fission_reactor_controller",
+            "list": [
+                "stnc:fission_reactor_controller",
+                "stnc:fission_reactor_frame",
+                "stnc:hardened_reactor_glass",
+                "stnc:fission_reactor_fluid_io1",
+                "stnc:fission_reactor_fluid_io2",
+                "stnc:fission_reactor_item_io1",
+                "stnc:fission_reactor_item_io2",
+                "stnc:fr_coolant_column",
+                "stnc:fr_fuel_column",
+                "stnc:fr_heat_spreader",
+                "stnc:fr_neutron_reflector_col"
+            ]
+        }
+    ]
+}

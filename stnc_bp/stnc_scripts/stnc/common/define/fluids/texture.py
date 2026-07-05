@@ -40,6 +40,7 @@ _STNC_FLUID_TEXTURES = (
         "textures/fluid/basic_water_flowing",
         (27, 57, 51),
     ),
+    ("stnc:steam", "textures/fluid/basic_water_flowing", (240, 240, 240)),
     ("stnc:matter_acid_hf", "textures/fluid/basic_water_static", (0, 206, 182)),
     (
         "stnc:flowing_matter_acid_hf",

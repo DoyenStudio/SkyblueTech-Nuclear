@@ -22,11 +22,7 @@
         }
     },
     "stnc:fission_reactor_fluid_io1": {
-        "textures": {
-            "down": "stnc:fission_reactor_frame",
-            "side": "stnc:fission_reactor_frame",
-            "up": "stnc:fission_reactor_fluid_io1"
-        }
+        "textures": "stnc:fission_reactor_fluid_io1"
     },
     "stnc:fission_reactor_fluid_io2": {
         "textures": {
@@ -171,6 +167,13 @@
             "south": "stnc:nc_frame",
             "up": "stnc:nc_frame_top",
             "west": "stnc:frame"
+        }
+    "stnc:steam": {
+        "blockshape": "water",
+        "textures": {
+            "down": "stnc:basic_water_static",
+            "side": "stnc:basic_water_flowing",
+            "up": "stnc:basic_water_flowing"
         }
     }
 }
