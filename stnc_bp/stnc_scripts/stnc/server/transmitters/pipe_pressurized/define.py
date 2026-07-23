@@ -4,6 +4,9 @@ from stnc_scripts.tooldelta.api.server import (
     GetBlockStates,
     UpdateBlockStates,
 )
+from ....common.define.enums.stnc_fluids import STNCGas
+from ....common.define.enums.transmitters import STNCTransmitters
+from ....common.dependencies.fluids import Common
 from ....common.dependencies.transmitter import TransmitterType
 from ...dependencies.transmitters.base import (
     AP_MODE_OUTPUT,
@@ -17,6 +20,14 @@ INT32 = 1 << 32
 TRANSFER_SPEED = 16000
 # 每 5t 一个运输周期, 容量需容纳一整个周期的流量, 否则会限制实际速率
 CAPACITY = TRANSFER_SPEED * 5
+
+# 仿照前置模组 pipe 的运输限制: 加压管道在青铜流体管道(Common)的基础上,
+# 额外允许运输 STNCGas 类气体(六氟化铀等)
+PIPE_CAN_TRANSMIT_FLUID_MAPPING = {
+    STNCTransmitters.PIPE_PRESSURIZED: lambda f: (
+        f in Common.all_sub() or f in STNCGas.all_sub()
+    ),
+}
 
 
 class PressurizedPipeNetwork(BaseNetwork["PressurizedPipeAccessPoint"]):
