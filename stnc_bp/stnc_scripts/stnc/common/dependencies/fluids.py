@@ -7,4 +7,5 @@ fluid_module = ImportModule(
 
 Common = fluid_module.Common
 CommonGas = fluid_module.CommonGas
+Gas = fluid_module.Gas
 Acid = fluid_module.Acid

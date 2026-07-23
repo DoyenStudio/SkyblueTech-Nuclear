@@ -2,10 +2,12 @@ from type_completion.SkyblueTech_Mod.behavior_pack.skybluetech_scripts.skybluete
     Acid,
     Common,
     CommonGas,
+    Gas,
 )
 
 __all__ = [
     "Acid",
     "Common",
     "CommonGas",
+    "Gas",
 ]

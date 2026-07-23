@@ -1,66 +1,19 @@
 # coding=utf-8
-from stnc_scripts.tooldelta.internal import InServerEnv
+from ...dependencies.define.fluids import define, texture
+from ..enums import stnc_fluids
+
+BasicFluidTexture = define.BasicFluidTexture
+RegisterFluidTexture = texture.RegisterFluidTexture
+
+MOLTEN_METAL = BasicFluidTexture("textures/fluid/gray_molten_metal_static", 49, 5)
+WATER = BasicFluidTexture("textures/fluid/basic_water_static", 32, 2)
 
 
-if InServerEnv():
-    import mod.server.extraServerApi as api
-else:
-    import mod.client.extraClientApi as api
-
-texture_module = api.ImportModule(
-    "skybluetech_scripts.skybluetech.common.define.fluids.texture"
+RegisterFluidTexture(
+    stnc_fluids.STNCCommon.FLUID_CONCRETE, MOLTEN_METAL, (128, 128, 128)
 )
-
-GetFluidTextureAndColor = texture_module.GetFluidTextureAndColor
-RegisterFluidTexture = texture_module.RegisterFluidTexture
-
-
-_STNC_FLUID_TEXTURES = (
-    ("stnc:fluid_concrete", "textures/fluid/gray_molten_metal_still", (128, 128, 128)),
-    (
-        "stnc:flowing_fluid_concrete",
-        "textures/fluid/gray_molten_metal_still",
-        (128, 128, 128),
-    ),
-    ("stnc:matter_uf6", "textures/fluid/basic_water_static", (27, 62, 51)),
-    ("stnc:matter_uf6_235", "textures/fluid/basic_water_static", (27, 70, 51)),
-    ("stnc:matter_uf6_238", "textures/fluid/basic_water_static", (27, 57, 51)),
-    (
-        "stnc:flowing_matter_uf6",
-        "textures/fluid/basic_water_flowing",
-        (27, 62, 51),
-    ),
-    (
-        "stnc:flowing_matter_uf6_235",
-        "textures/fluid/basic_water_flowing",
-        (27, 70, 51),
-    ),
-    (
-        "stnc:flowing_matter_uf6_238",
-        "textures/fluid/basic_water_flowing",
-        (27, 57, 51),
-    ),
-    ("stnc:steam", "textures/fluid/basic_water_flowing", (240, 240, 240)),
-    ("stnc:matter_acid_hf", "textures/fluid/basic_water_static", (0, 206, 182)),
-    (
-        "stnc:flowing_matter_acid_hf",
-        "textures/fluid/basic_water_flowing",
-        (0, 206, 182),
-    ),
-)
-
-
-def RegisterStncFluidTextures():
-    # type: () -> None
-    for fluid_id, texture_path, color in _STNC_FLUID_TEXTURES:
-        RegisterFluidTexture(fluid_id, texture_path, color)
-
-
-RegisterStncFluidTextures()
-
-
-__all__ = [
-    "GetFluidTextureAndColor",
-    "RegisterFluidTexture",
-    "RegisterStncFluidTextures",
-]
+RegisterFluidTexture(stnc_fluids.STNCAcidLike.UF6, WATER, (27, 62, 51))
+RegisterFluidTexture(stnc_fluids.STNCAcidLike.UF6_235, WATER, (27, 70, 51))
+RegisterFluidTexture(stnc_fluids.STNCAcidLike.UF6_238, WATER, (27, 57, 51))
+RegisterFluidTexture(stnc_fluids.STNCCommonGas.STEAM, WATER, (240, 240, 240))
+RegisterFluidTexture(stnc_fluids.STNCAcid.ACID_HF, WATER, (0, 206, 182))
