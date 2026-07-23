@@ -18,7 +18,7 @@ recipes = RecipesCollection(
         80,
         160,
     ),
-)
+)  # type: RecipesCollection[MachineRecipe]
 
 STORE_RF_MAX = 14400
 MAX_INPUT_FLUID_VOLUME = 2000

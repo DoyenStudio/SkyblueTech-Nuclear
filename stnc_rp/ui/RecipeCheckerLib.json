@@ -141,6 +141,157 @@
             }
         ]
     },
+    "fission_reactor_fuel_recipes": {
+        "type": "panel",
+        "size": [
+            180.0,
+            80.0
+        ],
+        "layer": 1,
+        "controls": [
+            {
+                "bg": {
+                    "type": "image",
+                    "nineslice_size": [
+                        2.0,
+                        2.0,
+                        2.0,
+                        2.0
+                    ],
+                    "texture": "textures/ui/rect_panel_bg"
+                }
+            },
+            {
+                "slot0@SkybluePanelLib.item_displayer": {
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        40,
+                        16
+                    ]
+                }
+            },
+            {
+                "slot1@SkybluePanelLib.item_displayer": {
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        120,
+                        16
+                    ]
+                }
+            },
+            {
+                "info_label1": {
+                    "type": "label",
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        12.0,
+                        44.0
+                    ],
+                    "color": [
+                        0.3137254901960784,
+                        0.3137254901960784,
+                        0.3137254901960784
+                    ],
+                    "font_type": "default",
+                    "text": "",
+                    "text_alignment": "left"
+                }
+            },
+            {
+                "info_label2": {
+                    "type": "label",
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        12.0,
+                        58.0
+                    ],
+                    "color": [
+                        0.3137254901960784,
+                        0.3137254901960784,
+                        0.3137254901960784
+                    ],
+                    "font_type": "default",
+                    "text": "",
+                    "text_alignment": "left"
+                }
+            }
+        ]
+    },
+    "fission_reactor_coolant_recipes": {
+        "type": "panel",
+        "size": [
+            180.0,
+            80.0
+        ],
+        "layer": 1,
+        "controls": [
+            {
+                "bg": {
+                    "type": "image",
+                    "nineslice_size": [
+                        2.0,
+                        2.0,
+                        2.0,
+                        2.0
+                    ],
+                    "texture": "textures/ui/rect_panel_bg"
+                }
+            },
+            {
+                "fluid0@SkybluePanelLib.FluidDisplay": {
+                    "$text_visible": false,
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        40,
+                        8
+                    ],
+                    "size": [
+                        24,
+                        48
+                    ]
+                }
+            },
+            {
+                "fluid1@SkybluePanelLib.FluidDisplay": {
+                    "$text_visible": false,
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        116,
+                        8
+                    ],
+                    "size": [
+                        24,
+                        48
+                    ]
+                }
+            },
+            {
+                "info_label1": {
+                    "type": "label",
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        12.0,
+                        62.0
+                    ],
+                    "color": [
+                        0.3137254901960784,
+                        0.3137254901960784,
+                        0.3137254901960784
+                    ],
+                    "font_type": "default",
+                    "text": "",
+                    "text_alignment": "left"
+                }
+            }
+        ]
+    },
     "main": {
         "type": "screen"
     },

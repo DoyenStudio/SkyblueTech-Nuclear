@@ -6,18 +6,11 @@
 运行模型与数值配平见同目录 fission_reactor.md。
 """
 
-from stnc_scripts.tooldelta.api.common import Delay
 from stnc_scripts.tooldelta.api.server import (
-    AddBlocksToBlockRemoveListener,
     GetBlockPaletteBetweenPos,
     SpawnDroppedItem,
 )
 from stnc_scripts.tooldelta.define import Item
-from stnc_scripts.tooldelta.events.server import (
-    BlockRemoveServerEvent,
-    ChunkLoadedServerEvent,
-    EntityPlaceBlockAfterServerEvent,
-)
 from stnc_scripts.tooldelta.extensions.super_executor import SuperExecutorMeta
 from stnc_scripts.tooldelta.utils import nbt
 from stnc_scripts.tooldelta.utils.nbt import GetValueWithDefault
@@ -60,6 +53,7 @@ from ...dependencies.machinery.basic import (
     WorkRenderer,
 )
 from ...dependencies.machinery.pool import GetMachineWithoutCls
+from . import registry
 from .structure_helper import (
     MAX_HEIGHT,
     MAX_HORIZONTAL,
@@ -81,41 +75,27 @@ CONTAINER_STEP = 20  # 容器步/UI 同步周期(t)
 
 AIR = "minecraft:air"
 
-# 已加载的控制器实例, 供全局方块变更监听按区域标脏
-_controllers = {}  # type: dict[int, dict[Pos, FissionReactorController]]
-
-# 让框架/玻璃/柱等无 netease:listen_block_remove 的方块也触发 BlockRemoveServerEvent。
-# 本模块在服务端脚本加载期导入, 引擎组件此时已可用。
-AddBlocksToBlockRemoveListener(set(FissionReactor.all()))
-
-
-def _register_controller(machine):
-    # type: (FissionReactorController) -> None
-    _controllers.setdefault(machine.dim, {})[(machine.x, machine.y, machine.z)] = (
-        machine
-    )
-
-
-def _unregister_controller(machine):
-    # type: (FissionReactorController) -> None
-    dim_map = _controllers.get(machine.dim)
-    if dim_map is not None:
-        dim_map.pop((machine.x, machine.y, machine.z), None)
-        if not dim_map:
-            _controllers.pop(machine.dim, None)
-
 
 def _col_key(col):
     # type: (Column) -> str
     return "%d,%d" % col
 
 
+class Rod(object):
+    """燃料柱中的一根燃料棒: 物品 ID 与剩余可吸收中子数(0 为枯竭滞留)。"""
+
+    __slots__ = ("fuel_id", "left")
+
+    def __init__(self, fuel_id, left):
+        # type: (str, int) -> None
+        self.fuel_id = fuel_id
+        self.left = int(left)
+
+
 @RegisterMachine
 class FissionReactorController(FluidContainer, GUIControl, WorkRenderer):
     block_name = FissionReactor.CONTROLLER
     is_non_energy_machine = True
-    # netease 自定义容器屏由引擎打开, 客户端以代理附着
-    bound_ui = None
     # 冷却液共享罐: 未成型时容量 0 不可注入, 成型后按内部空气格数覆盖实例属性
     max_fluid_volume = 0
     fluid_io_mode = (2, 2, 2, 2, 2, 2)
@@ -138,11 +118,10 @@ class FissionReactorController(FluidContainer, GUIControl, WorkRenderer):
         self._refl_count = {}  # type: dict[Column, int]
         self._fuel_neighbors = {}  # type: dict[Column, list[Column]]
         self._temps = {}  # type: dict[Column, float]
-        self._fuel_cells = {}  # type: dict[Column, list[int]]
-        self._fuel_ids = {}  # type: dict[Column, list[str]]
+        self._fuel_rods = {}  # type: dict[Column, list[Rod]]
         self._consumed_acc = 0.0
         self._cool_rate = 0.0
-        _register_controller(self)
+        registry.register(self)
 
     # ==== 事件 ====
 
@@ -164,7 +143,7 @@ class FissionReactorController(FluidContainer, GUIControl, WorkRenderer):
     @SuperExecutorMeta.execute_super
     def OnUnload(self):
         # 区块卸载仅注销区域监听, 记账保留在 bdata
-        _unregister_controller(self)
+        registry.unregister(self)
 
     # ==== 结构检测 ====
 
@@ -301,8 +280,7 @@ class FissionReactorController(FluidContainer, GUIControl, WorkRenderer):
         self._refl_count = {}
         self._fuel_neighbors = {}
         # 燃料记账保留在 bdata(暂态失效常见, 修复后恢复); 温度清回环境
-        self._fuel_cells = {}
-        self._fuel_ids = {}
+        self._fuel_rods = {}
         self._temps = {}
         self.bdata[K_TEMPS] = {}
         self.bdata[K_STRUCT_OK] = 0
@@ -320,23 +298,19 @@ class FissionReactorController(FluidContainer, GUIControl, WorkRenderer):
             if key not in new_keys:
                 # 记账柱已不在结构中: 按剩余量归还为掉落物
                 self._eject_column_key(key)
-        cells_map = {}  # type: dict[Column, list[int]]
-        ids_map = {}  # type: dict[Column, list[str]]
+        rods_map = {}  # type: dict[Column, list[Rod]]
         for col in self._fuel_cols:
             key = _col_key(col)
-            cells = list(self.bdata[K_FUEL_CELLS_PREFIX + key] or [])
+            lefts = list(self.bdata[K_FUEL_CELLS_PREFIX + key] or [])
             ids = list(self.bdata[K_FUEL_IDS_PREFIX + key] or [])
-            if len(ids) > len(cells):
-                del ids[len(cells) :]
-            elif len(cells) > len(ids):
-                del cells[len(ids) :]
-            # 结构变矮时容纳不下的棒弹出
-            while len(cells) > self._inner_h:
-                self._drop_fuel_item(ids.pop(), cells.pop())
-            cells_map[col] = cells
-            ids_map[col] = ids
-        self._fuel_cells = cells_map
-        self._fuel_ids = ids_map
+            n = min(len(lefts), len(ids))  # 平行 bdata 列表长度对齐, 多余丢弃
+            rods = [Rod(ids[i], lefts[i]) for i in range(n)]
+            # 结构变矮时容纳不下的棒(自顶部)弹出
+            while len(rods) > self._inner_h:
+                rod = rods.pop()
+                self._drop_fuel_item(rod.fuel_id, rod.left)
+            rods_map[col] = rods
+        self._fuel_rods = rods_map
         self._persist_fuel()
 
     # ==== 热模拟步(每 5t) ====
@@ -360,40 +334,40 @@ class FissionReactorController(FluidContainer, GUIControl, WorkRenderer):
         if not self._fuel_cols:
             return
         cap = self._inner_h * HEAT_CAPACITY_PER_COLUMN_BLOCK
-        # 相互增强按步首快照结算, 避免遍历顺序偏差
-        snapshot = {}  # type: dict[Column, list[int]]
-        for col, cells in self._fuel_cells.items():
-            snapshot[col] = list(cells)
+        # 相互增强按步首快照结算(避免遍历顺序偏差): 每柱各层"在产则发射的中子率"
+        emit = {}  # type: dict[Column, list[int]]
+        for col, rods in self._fuel_rods.items():
+            rates = []  # type: list[int]
+            for rod in rods:
+                recipe = fuel_recipes.get(rod.fuel_id) if rod.left > 0 else None
+                rates.append(recipe.neutron_produce_rate if recipe is not None else 0)
+            emit[col] = rates
         changed = False
         for col in self._fuel_cols:
-            cells = self._fuel_cells.get(col)
-            if not cells:
+            rods = self._fuel_rods.get(col)
+            if not rods:
                 continue
-            ids = self._fuel_ids[col]
             refl = self._refl_count.get(col, 0)
             nb_cols = self._fuel_neighbors.get(col, [])
             heat = 0.0
-            for i in range(len(cells)):
-                left = cells[i]
-                if left <= 0:
+            for i in range(len(rods)):
+                rod = rods[i]
+                if rod.left <= 0:
                     continue  # 枯竭滞留棒: 不产不吸
-                recipe = fuel_recipes.get(ids[i])
+                recipe = fuel_recipes.get(rod.fuel_id)
                 if recipe is None:
                     continue
                 # 邻接反射柱把本层发射的中子全数弹回
                 rate = recipe.neutron_produce_rate * refl
-                # 相邻燃料柱: 吸收对方同层发射的中子(对方该层需在产)
+                # 相邻燃料柱: 吸收对方同层在产时发射的中子
                 for nb in nb_cols:
-                    nb_cells = snapshot.get(nb)
-                    if not nb_cells or i >= len(nb_cells) or nb_cells[i] <= 0:
-                        continue
-                    nb_recipe = fuel_recipes.get(self._fuel_ids[nb][i])
-                    if nb_recipe is not None:
-                        rate += nb_recipe.neutron_produce_rate
+                    nb_emit = emit.get(nb)
+                    if nb_emit and i < len(nb_emit):
+                        rate += nb_emit[i]
                 if rate <= 0:
                     continue
-                consume = min(left, rate * STEP)
-                cells[i] = left - consume
+                consume = min(rod.left, rate * STEP)
+                rod.left -= consume
                 heat += consume * recipe.heat_per_neutron
                 changed = True
             if heat > 0:
@@ -423,36 +397,32 @@ class FissionReactorController(FluidContainer, GUIControl, WorkRenderer):
         if recipe is None:
             return
         steam_id = recipe.output_coolant_fluid_id
-        ports = []  # type: list[FluidContainer]
-        for pos in self._coolant_outputs:
-            port = GetMachineWithoutCls(self.dim, pos[0], pos[1], pos[2])
-            if isinstance(port, FluidContainer):
-                ports.append(port)
         cap = self._inner_h * HEAT_CAPACITY_PER_COLUMN_BLOCK
+        top_y = self._max_pos[1]
         for col in self._coolant_cols:
             temp = self._temps.get(col, AMBIENT_KELVIN)
             over = temp - recipe.boiling_point
             if over <= 0:
                 continue
+            # 每根冷却柱只向其正上方对应的输出口排蒸汽(一柱一口), 各口独立不串气
+            port = GetMachineWithoutCls(self.dim, col[0], top_y, col[1])
+            if not isinstance(port, FluidContainer):
+                continue
+            if port.fluid_id is None:
+                space = float(port.max_fluid_volume)
+            elif port.fluid_id == steam_id:
+                space = max(0.0, port.max_fluid_volume - port.fluid_volume)
+            else:
+                continue
             boil_cap = (
                 COOLANT_BOIL_MB_PER_KELVIN_PER_BLOCK * self._inner_h * over * STEP
             )
-            space = 0.0
-            for port in ports:
-                if port.fluid_id is None:
-                    space += port.max_fluid_volume
-                elif port.fluid_id == steam_id:
-                    space += max(0.0, port.max_fluid_volume - port.fluid_volume)
             volume = min(
                 self.fluid_volume, boil_cap, space / recipe.output_mb_per_input_mb
             )
             if volume <= 0:
                 continue
-            produce = volume * recipe.output_mb_per_input_mb
-            for port in ports:
-                _, produce = port.AddFluid(steam_id, produce)
-                if produce <= 0:
-                    break
+            port.AddFluid(steam_id, volume * recipe.output_mb_per_input_mb)
             self.fluid_volume = self.fluid_volume - volume
             self._temps[col] = temp - volume * recipe.heat_absorb_per_mb / cap
             self._consumed_acc += volume
@@ -503,31 +473,26 @@ class FissionReactorController(FluidContainer, GUIControl, WorkRenderer):
     def _eject_depleted(self):
         # type: () -> None
         for col in self._fuel_cols:
-            cells = self._fuel_cells.get(col)
-            if not cells or cells[0] > 0:
+            rods = self._fuel_rods.get(col)
+            if not rods or rods[0].left > 0:
                 continue
             port = GetMachineWithoutCls(self.dim, col[0], self._min_pos[1], col[1])
             if not isinstance(port, ItemContainer):
                 continue
-            while cells and cells[0] <= 0:
-                ids = self._fuel_ids[col]
-                recipe = fuel_recipes.get(ids[0]) if ids else None
+            while rods and rods[0].left <= 0:
+                recipe = fuel_recipes.get(rods[0].fuel_id)
                 out_id = recipe.output_fuel_bar_id if recipe is not None else None
                 if out_id:
                     rest = port.OutputItem(Item(out_id, count=1))
                     if rest is not None:
                         break  # 输出口满: 枯竭棒滞留原格, 柱功率随之下降
-                # 弹出后上方棒整体下移
-                cells.pop(0)
-                if ids:
-                    ids.pop(0)
+                rods.pop(0)  # 弹出后上方棒整体下移
 
     def _load_fuel(self):
         # type: () -> None
         for col in self._fuel_cols:
-            cells = self._fuel_cells.setdefault(col, [])
-            ids = self._fuel_ids.setdefault(col, [])
-            space = self._inner_h - len(cells)
+            rods = self._fuel_rods.setdefault(col, [])
+            space = self._inner_h - len(rods)
             if space <= 0:
                 continue
             port = GetMachineWithoutCls(self.dim, col[0], self._max_pos[1], col[1])
@@ -546,8 +511,7 @@ class FissionReactorController(FluidContainer, GUIControl, WorkRenderer):
                 )
             count = min(space, item.count)
             for _ in range(count):
-                cells.append(int(left))
-                ids.append(item.newItemName)
+                rods.append(Rod(item.newItemName, left))
             item.count -= count
             port.SetSlotItem(0, item if item.count > 0 else None)
 
@@ -559,10 +523,9 @@ class FissionReactorController(FluidContainer, GUIControl, WorkRenderer):
         for col in self._fuel_cols:
             key = _col_key(col)
             keys.append(key)
-            self.bdata[K_FUEL_CELLS_PREFIX + key] = list(
-                self._fuel_cells.get(col) or []
-            )
-            self.bdata[K_FUEL_IDS_PREFIX + key] = list(self._fuel_ids.get(col) or [])
+            rods = self._fuel_rods.get(col) or []
+            self.bdata[K_FUEL_CELLS_PREFIX + key] = [rod.left for rod in rods]
+            self.bdata[K_FUEL_IDS_PREFIX + key] = [rod.fuel_id for rod in rods]
         self.bdata[K_FUEL_COLS] = keys
 
     def _persist_temps(self):
@@ -612,7 +575,7 @@ class FissionReactorController(FluidContainer, GUIControl, WorkRenderer):
                 cell = self._grid.get(col, CELL_AIR)
                 types.append(cell)
                 if cell == CELL_FUEL:
-                    items.append(self._fuel_port_item_id(col))
+                    items.append(self._fuel_cell_item_id(col))
                 elif cell == CELL_COOLANT:
                     items.append(self.fluid_id or "")
                 else:
@@ -628,69 +591,17 @@ class FissionReactorController(FluidContainer, GUIControl, WorkRenderer):
         self.bdata[K_UI_MAX_TEMP] = max_temp
         self.bdata[K_UI_COOL_RATE] = self._cool_rate
 
-    def _fuel_port_item_id(self, col):
+    def _fuel_cell_item_id(self, col):
         # type: (Column) -> str
+        # 优先展示已装填柱记账中的燃料(顶部棒), 装填后输入口槽已被清空,
+        # 不能只读输入口槽否则装填成功也显示未装填
+        rods = self._fuel_rods.get(col)
+        if rods:
+            return rods[-1].fuel_id
+        # 柱空: 回退显示停留在输入口、本步尚未装填的棒
         port = GetMachineWithoutCls(self.dim, col[0], self._max_pos[1], col[1])
         if isinstance(port, ItemContainer):
             item = port.GetSlotItem(0, get_user_data=False)
             if item is not None:
                 return item.newItemName
         return ""
-
-
-# ==== 全局方块变更监听: 区域内变更标脏/重检 ====
-
-
-@EntityPlaceBlockAfterServerEvent.Listen(0)
-@Delay(0)  # 延迟一拍, 确保新方块的实体与机器实例就绪
-def _on_block_placed(event):
-    # type: (EntityPlaceBlockAfterServerEvent) -> None
-    is_controller = event.fullName == FissionReactor.CONTROLLER
-    dim_map = _controllers.get(event.dimensionId)
-    if dim_map:
-        pos = (event.x, event.y, event.z)
-        for machine in list(dim_map.values()):
-            if (machine.x, machine.y, machine.z) == pos:
-                continue
-            if machine._is_inside(event.x, event.y, event.z):
-                machine.mark_dirty()
-                if not machine._formed:
-                    machine._redetect()  # 建造中即时反馈 active 状态
-    if is_controller:
-        machine = GetMachineWithoutCls(event.dimensionId, event.x, event.y, event.z)
-        if isinstance(machine, FissionReactorController):
-            # 失败原因与坐标写入 bdata, 由控制器面板 structure_not_found_tip 展示
-            machine._redetect()
-
-
-@ChunkLoadedServerEvent.Listen(0)
-def _on_chunk_loaded(event):
-    # type: (ChunkLoadedServerEvent) -> None
-    # 未成型(含暂态停摆)且区域触及新加载区块的控制器尽快复检, 免等 20t 兜底
-    dim_map = _controllers.get(event.dimension)
-    if not dim_map:
-        return
-    x_lo = event.chunkPosX * 16
-    z_lo = event.chunkPosZ * 16
-    for machine in list(dim_map.values()):
-        if machine._formed:
-            continue
-        near_x = min(max(machine.x, x_lo), x_lo + 15)
-        near_z = min(max(machine.z, z_lo), z_lo + 15)
-        if machine._is_inside(near_x, machine.y, near_z):
-            machine.mark_dirty()
-
-
-@BlockRemoveServerEvent.Listen(1)
-@Delay(0)  # 事件触发时原方块仍在, 延迟一拍再标脏
-def _on_block_removed(event):
-    # type: (BlockRemoveServerEvent) -> None
-    dim_map = _controllers.get(event.dimension)
-    if not dim_map:
-        return
-    pos = (event.x, event.y, event.z)
-    for machine in list(dim_map.values()):
-        if (machine.x, machine.y, machine.z) == pos:
-            continue  # 控制器自身破坏由 OnDestroy 处理
-        if machine._is_inside(event.x, event.y, event.z):
-            machine.mark_dirty()
