@@ -28,6 +28,15 @@
                     "texture": "stnc:liquid_pressurizer"
                 }
             },
+            "minecraft:liquid_detection": {
+                "detection_rules": [
+                    {
+                        "liquid_type": "water",
+                        "can_contain_liquid": true,
+                        "on_liquid_touches": "no_reaction"
+                    }
+                ]
+            },
             "netease:block_container": {
                 "container_size": 4,
                 "custom_description": "增压泵",

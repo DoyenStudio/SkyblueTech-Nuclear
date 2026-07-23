@@ -21,6 +21,7 @@ from ..dependencies.machinery.basic import (
 )
 from ..dependencies.machinery.pool import GetMachineStrict
 from ..transmitters.pipe_pressurized.logic import PumpConnectedNetworks
+from .basic.pressure_driven import PressureDriven
 
 
 @RegisterMachine
@@ -61,7 +62,9 @@ class LiquidPressurizer(FluidContainer, GUIControl, UpgradeControl):
             # 管网运输与向下抽液共用同一个工作周期, 每 tick 至多扣一次运行能耗
             transported = PumpConnectedNetworks(self.dim, self.x, self.y, self.z)
             if target is not None:
-                if isinstance(target, MultiFluidContainer):
+                if isinstance(target, PressureDriven):
+                    pumped = target.OnPressurizedTicking(self)
+                elif isinstance(target, MultiFluidContainer):
                     pumped = self.pump_from_multi_fluid_container(target)
                 else:
                     pumped = self.pump_from_fluid_container(target)
@@ -80,7 +83,7 @@ class LiquidPressurizer(FluidContainer, GUIControl, UpgradeControl):
     def flush_target(self):
         self._target_dirty = False
         target = GetMachineStrict(self.dim, self.x, self.y - 1, self.z)
-        if isinstance(target, (FluidContainer, MultiFluidContainer)):
+        if isinstance(target, (FluidContainer, MultiFluidContainer, PressureDriven)):
             self._target = target
         else:
             self._target = None

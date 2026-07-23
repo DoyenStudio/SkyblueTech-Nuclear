@@ -13,7 +13,11 @@ from ...dependencies.machinery.basic import FluidContainer, MultiFluidContainer
 from ...dependencies.machinery.pool import GetMachineStrict
 from ...dependencies.transmitters.base import LogicModule
 from ...dependencies.transmitters.constants import DXYZ_FACING
-from .define import PressurizedPipeNetwork, PressurizedPipeAccessPoint
+from .define import (
+    PressurizedPipeNetwork,
+    PressurizedPipeAccessPoint,
+    PIPE_CAN_TRANSMIT_FLUID_MAPPING,
+)
 
 DEBUG = False
 DEBUG_PUSH = False
@@ -197,6 +201,7 @@ def transportNetworkFluids(network):
                 om_fluid_id is None
                 or om_fluid_vol <= 0
                 or (pipe_fluid_id is not None and om_fluid_id != pipe_fluid_id)
+                or not pipe_can_transfer_fluid(network.transmitter_id, om_fluid_id)
             ):
                 continue
             vol_takeout = min(out_capacity, om_fluid_vol)
@@ -223,6 +228,7 @@ def transportNetworkFluids(network):
                 if (
                     fluid_id is None
                     or (pipe_fluid_id is not None and fluid_id != pipe_fluid_id)
+                    or not pipe_can_transfer_fluid(network.transmitter_id, fluid_id)
                     or fluid.volume <= 0
                 ):
                     continue
@@ -248,6 +254,11 @@ def transportNetworkFluids(network):
         network.fluid_id = pipe_fluid_id
     network.save_network_data()
     return moved
+
+
+def pipe_can_transfer_fluid(pipe_id, fluid_id):
+    # type: (str, str) -> bool
+    return PIPE_CAN_TRANSMIT_FLUID_MAPPING.get(pipe_id, lambda _: True)(fluid_id)
 
 
 logic_module = LogicModule(

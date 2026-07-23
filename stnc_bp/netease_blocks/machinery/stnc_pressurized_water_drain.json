@@ -1,0 +1,60 @@
+{
+    "format_version": "1.21.70",
+    "minecraft:block": {
+        "description": {
+            "category": "stnc",
+            "identifier": "stnc:pressurized_water_drain"
+        },
+        "components": {
+            "minecraft:destructible_by_mining": {
+                "seconds_to_destroy": 3.0
+            },
+            "minecraft:geometry": {
+                "identifier": "minecraft:geometry.full_block"
+            },
+            "minecraft:material_instances": {
+                "*": {
+                    "render_method": "alpha_test",
+                    "texture": "stnc:pressurized_water_drain_otherside"
+                },
+                "up": {
+                    "render_method": "alpha_test",
+                    "texture": "stnc:pressurized_water_drain_top"
+                }
+            },
+            "minecraft:liquid_detection": {
+                "detection_rules": [
+                    {
+                        "liquid_type": "water",
+                        "can_contain_liquid": true,
+                        "on_liquid_touches": "no_reaction"
+                    }
+                ]
+            },
+            "netease:block_entity": {
+                "movable": false
+            },
+            "netease:custom_tips": {
+                "value": "\n§7可通过其上方的§f加压泵§7在大范围水域底部快速抽水。"
+            },
+            "netease:listen_block_remove": {
+                "value": true
+            },
+            "netease:neighborchanged_sendto_script": {
+                "value": true
+            },
+            "netease:random_tick": {
+                "enable": true,
+                "tick_to_script": true
+            },
+            "netease:tier": {
+                "destroy_special": true,
+                "digger": "pickaxe",
+                "level": 2
+            },
+            "tag:piston_denier": {},
+            "tag:skybluetech_appliance": {},
+            "tag:skybluetech_machine": {}
+        }
+    }
+}
