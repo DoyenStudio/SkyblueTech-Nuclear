@@ -19,6 +19,7 @@ tile.stnc:pipe_pressurized.name=加压流体管道
 tile.stnc:nuclear_matter_centrifuge.name=核工业离心机
 tile.stnc:compact_reactor_vessel.name=小型抗辐射反应釜
 tile.stnc:liquid_pressurizer.name=增压泵
+tile.stnc:pressurized_water_drain.name=低压抽水地漏
 tile.stnc:fluid_concrete.name=液态混凝土
 tile.stnc:matter_acid_hf.name=氢氟酸
 tile.stnc:flowing_matter_uf6.name=流动六氟化铀
