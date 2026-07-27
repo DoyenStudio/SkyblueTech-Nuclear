@@ -15,64 +15,64 @@
             "textures": "textures/stnc/machines/flipbook_textures/compact_reactor_vessel_front_active"
         },
         "stnc:fission_reactor_controller": {
-            "textures": "textures/stnc/machines/fission_reactor_controller"
+            "textures": "textures/stnc/multiblock/fission_reactor/fission_reactor_controller"
         },
         "stnc:fission_reactor_fluid_io1": {
-            "textures": "textures/stnc/interfaces/fission_reactor_fluid_io1"
+            "textures": "textures/stnc/multiblock/fission_reactor/fission_reactor_fluid_io1"
         },
         "stnc:fission_reactor_fluid_io2": {
-            "textures": "textures/stnc/interfaces/fission_reactor_fluid_io2"
+            "textures": "textures/stnc/multiblock/fission_reactor/fission_reactor_fluid_io2"
         },
         "stnc:fission_reactor_frame": {
-            "textures": "textures/stnc/blocks/fission_reactor_frame"
+            "textures": "textures/stnc/multiblock/fission_reactor/fission_reactor_frame"
         },
         "stnc:fission_reactor_item_io1_side": {
-            "textures": "textures/stnc/interfaces/fission_reactor_item_io1_side"
+            "textures": "textures/stnc/multiblock/fission_reactor/fission_reactor_item_io1_side"
         },
         "stnc:fission_reactor_item_io1_top": {
-            "textures": "textures/stnc/interfaces/fission_reactor_item_io1_top"
+            "textures": "textures/stnc/multiblock/fission_reactor/fission_reactor_item_io1_top"
         },
         "stnc:fission_reactor_item_io2_side": {
-            "textures": "textures/stnc/interfaces/fission_reactor_item_io2_side"
+            "textures": "textures/stnc/multiblock/fission_reactor/fission_reactor_item_io2_side"
         },
         "stnc:fission_reactor_item_io2_top": {
-            "textures": "textures/stnc/interfaces/fission_reactor_item_io2_top"
+            "textures": "textures/stnc/multiblock/fission_reactor/fission_reactor_item_io2_top"
         },
         "stnc:fr_coolant_column_bottom": {
-            "textures": "textures/stnc/multiblock/fr_coolant_column_bottom"
+            "textures": "textures/stnc/multiblock/fission_reactor/fr_coolant_column_bottom"
         },
         "stnc:fr_coolant_column_side": {
-            "textures": "textures/stnc/multiblock/fr_coolant_column_side"
+            "textures": "textures/stnc/multiblock/fission_reactor/fr_coolant_column_side"
         },
         "stnc:fr_coolant_column_top": {
-            "textures": "textures/stnc/multiblock/fr_coolant_column_top"
+            "textures": "textures/stnc/multiblock/fission_reactor/fr_coolant_column_top"
         },
         "stnc:fr_fuel_column_bottom": {
-            "textures": "textures/stnc/multiblock/fr_fuel_column_bottom"
+            "textures": "textures/stnc/multiblock/fission_reactor/fr_fuel_column_bottom"
         },
         "stnc:fr_fuel_column_side": {
-            "textures": "textures/stnc/multiblock/fr_fuel_column_side"
+            "textures": "textures/stnc/multiblock/fission_reactor/fr_fuel_column_side"
         },
         "stnc:fr_fuel_column_top": {
-            "textures": "textures/stnc/multiblock/fr_fuel_column_top"
+            "textures": "textures/stnc/multiblock/fission_reactor/fr_fuel_column_top"
         },
         "stnc:fr_heat_spreader_bottom": {
-            "textures": "textures/stnc/multiblock/fr_heat_spreader_bottom"
+            "textures": "textures/stnc/multiblock/fission_reactor/fr_heat_spreader_bottom"
         },
         "stnc:fr_heat_spreader_side": {
-            "textures": "textures/stnc/multiblock/fr_heat_spreader_side"
+            "textures": "textures/stnc/multiblock/fission_reactor/fr_heat_spreader_side"
         },
         "stnc:fr_heat_spreader_top": {
-            "textures": "textures/stnc/multiblock/fr_heat_spreader_top"
+            "textures": "textures/stnc/multiblock/fission_reactor/fr_heat_spreader_top"
         },
         "stnc:fr_neutron_reflector_col_bottom": {
-            "textures": "textures/stnc/multiblock/fr_neutron_reflector_col_bottom"
+            "textures": "textures/stnc/multiblock/fission_reactor/fr_neutron_reflector_col_bottom"
         },
         "stnc:fr_neutron_reflector_col_side": {
-            "textures": "textures/stnc/multiblock/fr_neutron_reflector_col_side"
+            "textures": "textures/stnc/multiblock/fission_reactor/fr_neutron_reflector_col_side"
         },
         "stnc:fr_neutron_reflector_col_top": {
-            "textures": "textures/stnc/multiblock/fr_neutron_reflector_col_top"
+            "textures": "textures/stnc/multiblock/fission_reactor/fr_neutron_reflector_col_top"
         },
         "stnc:frame": {
             "textures": "textures/stnc/machines/frame"

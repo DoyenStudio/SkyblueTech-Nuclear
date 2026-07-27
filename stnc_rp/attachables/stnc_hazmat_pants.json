@@ -17,7 +17,7 @@
                 "parent_setup": "variable.leg_layer_visible = 0.0;"
             },
             "textures": {
-                "default": "textures/models/armor/hazmat_layer_2",
+                "default": "textures/stnc/models/armor/hazmat_layer_2",
                 "enchanted": "textures/misc/enchanted_item_glint"
             }
         }
