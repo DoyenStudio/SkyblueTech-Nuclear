@@ -182,5 +182,50 @@
             "side": "stnc:basic_water_flowing",
             "up": "stnc:basic_water_flowing"
         }
+    },
+    "stnc:tg_condensator": {
+        "textures": "stnc:tg_condensator"
+    },
+    "stnc:tg_controller": {
+        "textures": {
+            "down": "stnc:tg_frame",
+            "east": "stnc:tg_frame",
+            "north": "stnc:tg_controller",
+            "south": "stnc:tg_frame",
+            "up": "stnc:tg_frame",
+            "west": "stnc:tg_frame"
+        }
+    },
+    "stnc:tg_elecmagnetic_generator": {
+        "textures": {
+            "down": "stnc:tg_elecmagnetic_generator_bottom",
+            "side": "stnc:tg_elecmagnetic_generator_side",
+            "up": "stnc:tg_elecmagnetic_generator_top"
+        }
+    },
+    "stnc:tg_energy_io2": {
+        "textures": "stnc:tg_energy_io2"
+    },
+    "stnc:tg_fluid_io1": {
+        "textures": "stnc:tg_fluid_io1"
+    },
+    "stnc:tg_fluid_io2": {
+        "textures": "stnc:tg_fluid_io2"
+    },
+    "stnc:tg_frame": {
+        "textures": "stnc:tg_frame"
+    },
+    "stnc:tg_rotor": {
+        "client_entity": {
+            "identifier": "stnc:tg_rotor"
+        },
+        "sound": "iron"
+    },
+    "stnc:tg_rotor_supporter": {
+        "textures": {
+            "down": "stnc:tg_rotor_supporter_bottom",
+            "side": "stnc:tg_rotor_supporter_side",
+            "up": "stnc:tg_rotor_supporter_top"
+        }
     }
 }

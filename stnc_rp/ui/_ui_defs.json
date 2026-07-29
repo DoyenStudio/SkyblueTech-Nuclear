@@ -10,6 +10,7 @@
         "ui/RecipeCheckerLib.json",
         "ui/SingleItemInputInterfaceUI.json",
         "ui/SingleItemOutputInterfaceUI.json",
-        "ui/SkybluePanelLib.json"
+        "ui/SkybluePanelLib.json",
+        "ui/TurbineGeneratorUI.json"
     ]
 }

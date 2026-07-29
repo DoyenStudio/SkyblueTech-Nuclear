@@ -1,0 +1,74 @@
+{
+    "format_version": "1.21.70",
+    "minecraft:block": {
+        "components": {
+            "minecraft:destructible_by_mining": {
+                "seconds_to_destroy": 3.0
+            },
+            "minecraft:geometry": {
+                "identifier": "geometry.stnc.empty"
+            },
+            "minecraft:item_visual": {
+                "geometry": "geometry.stnc.tg_rotor_item",
+                "material_instances": {
+                    "*": {
+                        "texture": "stnc:tg_rotor"
+                    }
+                }
+            },
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "stnc:tg_rotor"
+                }
+            },
+            "netease:aabb": {
+                "clip": {
+                    "max": [
+                        0.625,
+                        1,
+                        0.625
+                    ],
+                    "min": [
+                        0.375,
+                        0.0,
+                        0.375
+                    ]
+                },
+                "collision": {
+                    "max": [
+                        0.625,
+                        1,
+                        0.625
+                    ],
+                    "min": [
+                        0.375,
+                        0.0,
+                        0.375
+                    ]
+                }
+            },
+            "netease:block_entity": {
+                "client_tick": true
+            },
+            "netease:custom_tips": {
+                "value": "\n§7作为扇叶与转轴的组合， 为涡轮发电机提供动能。"
+            },
+            "netease:listen_block_remove": {
+                "value": true
+            },
+            "netease:solid": {
+                "value": false
+            },
+            "netease:tier": {
+                "destroy_special": true,
+                "digger": "pickaxe",
+                "level": 2
+            },
+            "tag:piston_denier": {}
+        },
+        "description": {
+            "category": "stnc",
+            "identifier": "stnc:tg_rotor"
+        }
+    }
+}

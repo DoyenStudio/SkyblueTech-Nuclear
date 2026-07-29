@@ -1,0 +1,11 @@
+{
+    "format_version": "1.10",
+    "minecraft:item": {
+        "components": {
+            "minecraft:icon": "stnc:steam_bucket"
+        },
+        "description": {
+            "identifier": "stnc:steam_bucket"
+        }
+    }
+}

@@ -8,11 +8,12 @@
             "tag:minecraft:is_pickaxe_item_destructible": {},
             "tag:minecraft:iron_tier_destructible": {},
             "minecraft:geometry": {
-                "identifier": "minecraft:geometry.full_block"
+                "identifier": "geometry.stnc.glass",
+                "culling": "stnc:culling_glass"  
             },
             "minecraft:material_instances": {
                 "*": {
-                    "render_method": "alpha_test_single_sided",
+                    "render_method": "blend",
                     "texture": "stnc:hardened_reactor_glass"
                 }
             }

@@ -1,0 +1,14 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:block": {
+        "components": {
+            "netease:custom_tips": {
+                "value": "\n将涡轮转子的动能转化为电能。\n§7每个电磁发生器可为§f涡轮发电机结构§7提供§f8000RF/t§7的最大能量产出速率。"
+            }
+        },
+        "description": {
+            "category": "stnc",
+            "identifier": "stnc:tg_elecmagnetic_generator"
+        }
+    }
+}

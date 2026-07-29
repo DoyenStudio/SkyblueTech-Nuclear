@@ -7,6 +7,9 @@
         "stnc:fluid_concrete_bucket": {
             "textures": "textures/stnc/item/buckets/fluid_concrete_bucket"
         },
+        "stnc:steam_bucket": {
+            "textures": "textures/stnc/item/buckets/steam_bucket"
+        },
         "stnc:gypsum_dust": {
             "textures": "textures/stnc/item/dusts/gypsum_dust"
         },

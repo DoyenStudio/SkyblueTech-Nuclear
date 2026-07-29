@@ -1,0 +1,26 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.stnc.tg_rotor.rot": {
+			"loop": true,
+			"animation_length": 1,
+			"anim_time_update": "v.anim_rot_speed=v.anim_rot_speed+(v.rot_speed-v.anim_rot_speed)*0.005;v.rot_time=v.rot_time+q.delta_time*v.anim_rot_speed*4;return v.rot_time;",
+			"bones": {
+				"root": {
+					"rotation": {
+						"0.0": [
+							0,
+							0,
+							0
+						],
+						"1.0": [
+							0,
+							90,
+							0
+						]
+					}
+				}
+			}
+		}
+	}
+}

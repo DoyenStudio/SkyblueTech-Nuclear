@@ -16,6 +16,21 @@
                 "stnc:fr_heat_spreader",
                 "stnc:fr_neutron_reflector_col"
             ]
+        },
+        {
+            "group_name": "itemGroup.stnc.turbine_generator",
+            "icon": "stnc:tg_controller",
+            "list": [
+                "stnc:tg_controller",
+                "stnc:tg_condensator",
+                "stnc:tg_elecmagnetic_generator",
+                "stnc:tg_energy_io2",
+                "stnc:tg_fluid_io1",
+                "stnc:tg_fluid_io2",
+                "stnc:tg_frame",
+                "stnc:tg_rotor",
+                "stnc:tg_rotor_supporter"
+            ]
         }
     ]
 }

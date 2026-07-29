@@ -106,6 +106,45 @@
         },
         "stnc:pressurized_water_drain_top": {
             "textures": "textures/stnc/machines/pressurized_water_drain_top"
+        },
+        "stnc:tg_condensator": {
+            "textures": "textures/stnc/multiblock/turbine_generator/tg_condensator"
+        },
+        "stnc:tg_controller": {
+            "textures": "textures/stnc/multiblock/turbine_generator/tg_controller"
+        },
+        "stnc:tg_elecmagnetic_generator_bottom": {
+            "textures": "textures/stnc/multiblock/turbine_generator/tg_elecmagnetic_generator_bottom"
+        },
+        "stnc:tg_elecmagnetic_generator_side": {
+            "textures": "textures/stnc/multiblock/turbine_generator/tg_elecmagnetic_generator_side"
+        },
+        "stnc:tg_elecmagnetic_generator_top": {
+            "textures": "textures/stnc/multiblock/turbine_generator/tg_elecmagnetic_generator_top"
+        },
+        "stnc:tg_energy_io2": {
+            "textures": "textures/stnc/multiblock/turbine_generator/tg_energy_io2"
+        },
+        "stnc:tg_fluid_io1": {
+            "textures": "textures/stnc/multiblock/turbine_generator/tg_fluid_io1"
+        },
+        "stnc:tg_fluid_io2": {
+            "textures": "textures/stnc/multiblock/turbine_generator/tg_fluid_io2"
+        },
+        "stnc:tg_frame": {
+            "textures": "textures/stnc/multiblock/turbine_generator/tg_frame"
+        },
+        "stnc:tg_rotor": {
+            "textures": "textures/stnc/models/turbine_generator/tg_rotor_texture"
+        },
+        "stnc:tg_rotor_supporter_bottom": {
+            "textures": "textures/stnc/multiblock/turbine_generator/tg_rotor_supporter_bottom"
+        },
+        "stnc:tg_rotor_supporter_side": {
+            "textures": "textures/stnc/multiblock/turbine_generator/tg_rotor_supporter_side"
+        },
+        "stnc:tg_rotor_supporter_top": {
+            "textures": "textures/stnc/multiblock/turbine_generator/tg_rotor_supporter_top"
         }
     },
     "texture_name": "atlas.terrain"

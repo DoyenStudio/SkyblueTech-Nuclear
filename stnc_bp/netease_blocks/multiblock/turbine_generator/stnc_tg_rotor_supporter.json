@@ -1,0 +1,14 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:block": {
+        "components": {
+            "netease:custom_tips": {
+                "value": "\n§7将涡轮转子固定到涡轮框架上。"
+            }
+        },
+        "description": {
+            "category": "stnc",
+            "identifier": "stnc:tg_rotor_supporter"
+        }
+    }
+}

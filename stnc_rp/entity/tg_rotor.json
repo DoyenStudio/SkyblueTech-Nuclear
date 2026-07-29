@@ -1,0 +1,33 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "stnc:tg_rotor",
+            "geometry": {
+                "default": "geometry.stnc.tg_rotor"
+            },
+            "textures": {
+                "default": "textures/stnc/models/turbine_generator/tg_rotor_texture"
+            },
+            "materials": {
+                "default": "entity"
+            },
+            "scripts": {
+                "initialize": [
+                    "v.rot_speed=0;",
+                    "v.anim_rot_speed=0;",
+                    "v.rot_time=0;"
+                ],
+                "animate": [
+                    "rot"
+                ]
+            },
+            "animations": {
+                "rot": "animation.stnc.tg_rotor.rot"
+            },
+            "render_controllers": [
+                "controller.render.stnc.default"
+            ]
+        }
+    }
+}

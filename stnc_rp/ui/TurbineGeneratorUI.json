@@ -1,0 +1,444 @@
+{
+    "main@common.inventory_screen_common": {
+        "$screen_content": "TurbineGeneratorUI.turbine_generator_ui"
+    },
+    "namespace": "TurbineGeneratorUI",
+    "turbine_generator_ui": {
+        "type": "panel",
+        "controls": [
+            {
+                "flying_item_renderer@common.flying_item_renderer": {
+                    "layer": 11,
+                    "size": [
+                        0,
+                        0
+                    ]
+                }
+            },
+            {
+                "container_gamepad_helpers@common.container_gamepad_helpers": {
+                    "layer": 3
+                }
+            },
+            {
+                "selected_item_details_factory@common.selected_item_details_factory": {
+                    "layer": 4,
+                    "size": [
+                        0,
+                        0
+                    ]
+                }
+            },
+            {
+                "item_lock_notification_factory@common.item_lock_notification_factory": {
+                    "offset": [
+                        -1,
+                        0
+                    ]
+                }
+            },
+            {
+                "root_panel@common.root_panel": {
+                    "controls": [
+                        {
+                            "bg_lower@common.dialog_background_opaque": {
+                                "anchor_from": "bottom_middle",
+                                "anchor_to": "bottom_middle",
+                                "controls": [
+                                    {
+                                        "inventory_selected_icon_button@common.inventory_selected_icon_button": {}
+                                    },
+                                    {
+                                        "gamepad_cursor_button@common.gamepad_cursor_button": {
+                                            "visible": true
+                                        }
+                                    },
+                                    {
+                                        "backpack@SkybluePanelLib.player_backpack": {
+                                            "anchor_from": "bottom_middle",
+                                            "anchor_to": "bottom_middle",
+                                            "offset": [
+                                                0,
+                                                -2
+                                            ]
+                                        }
+                                    },
+                                    {
+                                        "coolant_disp_tip": {
+                                            "type": "label",
+                                            "anchor_from": "top_left",
+                                            "anchor_to": "top_left",
+                                            "offset": [
+                                                8.0,
+                                                4.0
+                                            ],
+                                            "color": [
+                                                0.3137254901960784,
+                                                0.3137254901960784,
+                                                0.3137254901960784
+                                            ],
+                                            "font_type": "default",
+                                            "text": "container.inventory",
+                                            "text_alignment": "center"
+                                        }
+                                    }
+                                ],
+                                "layer": 0,
+                                "size": [
+                                    180,
+                                    "100%+-114px"
+                                ]
+                            }
+                        },
+                        {
+                            "bg_upper@common.dialog_background_opaque": {
+                                "anchor_from": "top_middle",
+                                "anchor_to": "top_middle",
+                                "controls": [
+                                    {
+                                        "close@common.close_button": {
+                                            "size": [
+                                                16,
+                                                16
+                                            ]
+                                        }
+                                    },
+                                    {
+                                        "main": {
+                                            "type": "panel",
+                                            "controls": [
+                                                {
+                                                    "machine_label": {
+                                                        "type": "label",
+                                                        "anchor_from": "top_middle",
+                                                        "anchor_to": "top_middle",
+                                                        "offset": [
+                                                            0.0,
+                                                            4.0
+                                                        ],
+                                                        "font_scale_factor": 1.4,
+                                                        "font_type": "default",
+                                                        "shadow": true,
+                                                        "text": "涡轮发电室",
+                                                        "text_alignment": "center"
+                                                    }
+                                                },
+                                                {
+                                                    "input_gas_disp_tip": {
+                                                        "type": "label",
+                                                        "anchor_from": "top_left",
+                                                        "anchor_to": "top_left",
+                                                        "offset": [
+                                                            8.0,
+                                                            12.0
+                                                        ],
+                                                        "color": [
+                                                            0.3137254901960784,
+                                                            0.3137254901960784,
+                                                            0.3137254901960784
+                                                        ],
+                                                        "font_type": "default",
+                                                        "text": "气体",
+                                                        "text_alignment": "center"
+                                                    }
+                                                },
+                                                {
+                                                    "input_gas_display@SkybluePanelLib.FluidDisplay": {
+                                                        "$text_visible": false,
+                                                        "anchor_from": "top_left",
+                                                        "anchor_to": "top_left",
+                                                        "offset": [
+                                                            8,
+                                                            24
+                                                        ],
+                                                        "size": [
+                                                            48,
+                                                            80
+                                                        ]
+                                                    }
+                                                },
+                                                {
+                                                    "databoard": {
+                                                        "type": "panel",
+                                                        "anchor_from": "top_right",
+                                                        "anchor_to": "top_right",
+                                                        "offset": [
+                                                            -8.0,
+                                                            24.0
+                                                        ],
+                                                        "size": [
+                                                            56.0,
+                                                            80.0
+                                                        ],
+                                                        "layer": 1,
+                                                        "controls": [
+                                                            {
+                                                                "input_rate_tip": {
+                                                                    "type": "label",
+                                                                    "anchor_from": "top_left",
+                                                                    "anchor_to": "top_left",
+                                                                    "color": [
+                                                                        0.3137254901960784,
+                                                                        0.3137254901960784,
+                                                                        0.3137254901960784
+                                                                    ],
+                                                                    "font_type": "default",
+                                                                    "text": "输入速率",
+                                                                    "text_alignment": "center"
+                                                                }
+                                                            },
+                                                            {
+                                                                "input_rate_speed": {
+                                                                    "type": "label",
+                                                                    "anchor_from": "top_left",
+                                                                    "anchor_to": "top_left",
+                                                                    "offset": [
+                                                                        0.0,
+                                                                        10.0
+                                                                    ],
+                                                                    "color": [
+                                                                        0.3137254901960784,
+                                                                        0.3137254901960784,
+                                                                        0.3137254901960784
+                                                                    ],
+                                                                    "font_type": "default",
+                                                                    "text": "0 mB/s",
+                                                                    "text_alignment": "center"
+                                                                }
+                                                            },
+                                                            {
+                                                                "coolant_rate_tip": {
+                                                                    "type": "label",
+                                                                    "anchor_from": "top_left",
+                                                                    "anchor_to": "top_left",
+                                                                    "offset": [
+                                                                        0.0,
+                                                                        26.0
+                                                                    ],
+                                                                    "color": [
+                                                                        0.3137254901960784,
+                                                                        0.3137254901960784,
+                                                                        0.3137254901960784
+                                                                    ],
+                                                                    "font_type": "default",
+                                                                    "text": "冷凝速率",
+                                                                    "text_alignment": "center"
+                                                                }
+                                                            },
+                                                            {
+                                                                "coolant_rate": {
+                                                                    "type": "label",
+                                                                    "anchor_from": "top_left",
+                                                                    "anchor_to": "top_left",
+                                                                    "offset": [
+                                                                        0.0,
+                                                                        36.0
+                                                                    ],
+                                                                    "color": [
+                                                                        0.3137254901960784,
+                                                                        0.3137254901960784,
+                                                                        0.3137254901960784
+                                                                    ],
+                                                                    "font_type": "default",
+                                                                    "text": "0 mB/s",
+                                                                    "text_alignment": "center"
+                                                                }
+                                                            },
+                                                            {
+                                                                "power_output_tip": {
+                                                                    "type": "label",
+                                                                    "anchor_from": "top_left",
+                                                                    "anchor_to": "top_left",
+                                                                    "offset": [
+                                                                        0.0,
+                                                                        52.0
+                                                                    ],
+                                                                    "color": [
+                                                                        0.3137254901960784,
+                                                                        0.3137254901960784,
+                                                                        0.3137254901960784
+                                                                    ],
+                                                                    "font_type": "default",
+                                                                    "text": "产能速率",
+                                                                    "text_alignment": "center"
+                                                                }
+                                                            },
+                                                            {
+                                                                "power_output": {
+                                                                    "type": "label",
+                                                                    "anchor_from": "top_left",
+                                                                    "anchor_to": "top_left",
+                                                                    "offset": [
+                                                                        0.0,
+                                                                        62.0
+                                                                    ],
+                                                                    "color": [
+                                                                        0.3137254901960784,
+                                                                        0.3137254901960784,
+                                                                        0.3137254901960784
+                                                                    ],
+                                                                    "font_type": "default",
+                                                                    "text": "0 RF/t",
+                                                                    "text_alignment": "center"
+                                                                }
+                                                            },
+                                                            {
+                                                                "rate_bar_disp": {
+                                                                    "type": "panel",
+                                                                    "anchor_from": "right_middle",
+                                                                    "anchor_to": "right_middle",
+                                                                    "size": [
+                                                                        10.0,
+                                                                        "100%+0px"
+                                                                    ],
+                                                                    "layer": 1,
+                                                                    "controls": [
+                                                                        {
+                                                                            "bg": {
+                                                                                "type": "image",
+                                                                                "layer": 1,
+                                                                                "color": [
+                                                                                    0.4588235294117647,
+                                                                                    0.4588235294117647,
+                                                                                    0.4588235294117647
+                                                                                ],
+                                                                                "keep_ratio": false,
+                                                                                "nineslice_size": [
+                                                                                    0.0,
+                                                                                    0.0,
+                                                                                    0.0,
+                                                                                    0.0
+                                                                                ],
+                                                                                "texture": "textures/stnc/ui/ryg_gradient_vertical"
+                                                                            }
+                                                                        },
+                                                                        {
+                                                                            "bar": {
+                                                                                "type": "image",
+                                                                                "layer": 1,
+                                                                                "clip_direction": "down",
+                                                                                "clip_ratio": 1.0,
+                                                                                "color": [
+                                                                                    1.0,
+                                                                                    1.0,
+                                                                                    1.0
+                                                                                ],
+                                                                                "keep_ratio": false,
+                                                                                "nineslice_size": [
+                                                                                    0.0,
+                                                                                    0.0,
+                                                                                    0.0,
+                                                                                    0.0
+                                                                                ],
+                                                                                "texture": "textures/stnc/ui/ryg_gradient_vertical"
+                                                                            }
+                                                                        },
+                                                                        {
+                                                                            "frame": {
+                                                                                "type": "image",
+                                                                                "layer": 1,
+                                                                                "color": [
+                                                                                    1.0,
+                                                                                    1.0,
+                                                                                    1.0
+                                                                                ],
+                                                                                "nineslice_size": [
+                                                                                    1.0,
+                                                                                    1.0,
+                                                                                    1.0,
+                                                                                    1.0
+                                                                                ],
+                                                                                "texture": "textures/ui/frame_empty_slim",
+                                                                                "tiled": "y"
+                                                                            }
+                                                                        }
+                                                                    ]
+                                                                }
+                                                            }
+                                                        ]
+                                                    }
+                                                },
+                                                {
+                                                    "blade_anim": {
+                                                        "type": "panel",
+                                                        "offset": [
+                                                            -10.0,
+                                                            8.0
+                                                        ],
+                                                        "size": [
+                                                            100,
+                                                            80.0
+                                                        ],
+                                                        "layer": 1,
+                                                        "controls": [
+                                                            {
+                                                                "base": {
+                                                                    "type": "image",
+                                                                    "size": [
+                                                                        100,
+                                                                        80.0
+                                                                    ],
+                                                                    "layer": 1,
+                                                                    "texture": "textures/stnc/ui/turbine_generator_base"
+                                                                }
+                                                            },
+                                                            {
+                                                                "blade": {
+                                                                    "type": "image",
+                                                                    "offset": [
+                                                                        "10.5%+0px",
+                                                                        0.0
+                                                                    ],
+                                                                    "size": [
+                                                                        64.0,
+                                                                        64.0
+                                                                    ],
+                                                                    "layer": 1,
+                                                                    "rotate_pivot": [
+                                                                        0.5,
+                                                                        0.5
+                                                                    ],
+                                                                    "texture": "textures/stnc/ui/turbine_generator_ui_blade",
+                                                                    "bindings": [
+                                                                        {
+                                                                            "binding_name_override": "#rotate_angle",
+                                                                            "binding_condition": "always_when_visible",
+                                                                            "binding_name": "#TurbineGeneratorUI.blade_rotation"
+                                                                        }
+                                                                    ]
+                                                                }
+                                                            }
+                                                        ]
+                                                    }
+                                                },
+                                                {
+                                                    "structure_not_found_tip@SkybluePanelLib.StructureNotFinishedTip": {
+                                                        "size": [
+                                                            "100%+-8px",
+                                                            "100%+-9px"
+                                                        ],
+                                                        "visible": false
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ],
+                                "layer": 0,
+                                "size": [
+                                    "default",
+                                    114
+                                ]
+                            }
+                        }
+                    ],
+                    "layer": 0,
+                    "size": [
+                        232,
+                        214
+                    ]
+                }
+            }
+        ]
+    }
+}
