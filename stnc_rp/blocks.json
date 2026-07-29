@@ -127,6 +127,35 @@
     "stnc:hardened_reactor_glass": {
         "textures": "stnc:hardened_reactor_glass"
     },
+    "stnc:lfr_controller": {
+        "textures": {
+            "down": "stnc:lfr_frame",
+            "east": "stnc:lfr_frame",
+            "north": "stnc:lfr_controller",
+            "south": "stnc:lfr_frame",
+            "up": "stnc:lfr_frame",
+            "west": "stnc:lfr_frame"
+        }
+    },
+    "stnc:lfr_fluid_io1": {
+        "textures": "stnc:lfr_fluid_io1"
+    },
+    "stnc:lfr_fluid_io2": {
+        "textures": "stnc:lfr_fluid_io2"
+    },
+    "stnc:lfr_frame": {
+        "textures": "stnc:lfr_frame"
+    },
+    "stnc:lfr_fuel_column": {
+        "textures": {
+            "down": "stnc:lfr_fuel_bar_bottom",
+            "side": "stnc:lfr_fuel_bar_side",
+            "up": "stnc:lfr_fuel_bar_top"
+        }
+    },
+    "stnc:lfr_item_io1": {
+        "textures": "stnc:custom_dirt"
+    },
     "stnc:liquid_pressurizer": {
         "sound": "iron"
     },

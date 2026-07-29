@@ -15,6 +15,16 @@ class FissionReactor(SimpleEnum):
     HEAT_SPREADER = "stnc:fr_heat_spreader"
     NEUTRON_COL = "stnc:fr_neutron_reflector_col"
 
+class LightFissionReactor(SimpleEnum):
+    FRAME = "stnc:lfr_frame"
+    GLASS = "stnc:hardened_reactor_glass"
+    CONTROLLER = "stnc:lfr_controller"
+    COOLANT_IN = "stnc:lfr_fluid_io1"
+    COOLANT_OUT = "stnc:lfr_fluid_io2"
+    FUEL_IN = "stnc:lfr_item_io1"
+    FUEL_OUT = "stnc:lfr_item_io2"
+    FUEL_COL = "stnc:lfr_fuel_column"
+
 
 class TurbineGenerator(SimpleEnum):
     FRAME = "stnc:tg_frame"

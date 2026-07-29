@@ -80,6 +80,30 @@
         "stnc:hardened_reactor_glass": {
             "textures": "textures/stnc/blocks/hardened_reactor_glass"
         },
+        "stnc:lfr_controller": {
+            "textures": "textures/stnc/multiblock/light_fission_reactor/lfr_controller"
+        },
+        "stnc:lfr_controller_active": {
+            "textures": "textures/stnc/multiblock/light_fission_reactor/lfr_controller_active"
+        },
+        "stnc:lfr_fluid_io1": {
+            "textures": "textures/stnc/multiblock/light_fission_reactor/lfr_fluid_io1"
+        },
+        "stnc:lfr_fluid_io2": {
+            "textures": "textures/stnc/multiblock/light_fission_reactor/lfr_fluid_io2"
+        },
+        "stnc:lfr_frame": {
+            "textures": "textures/stnc/multiblock/light_fission_reactor/lfr_frame"
+        },
+        "stnc:lfr_fuel_bar_bottom": {
+            "textures": "textures/stnc/multiblock/light_fission_reactor/lfr_fuel_bar_bottom"
+        },
+        "stnc:lfr_fuel_bar_side": {
+            "textures": "textures/stnc/multiblock/light_fission_reactor/lfr_fuel_bar_side"
+        },
+        "stnc:lfr_fuel_bar_top": {
+            "textures": "textures/stnc/multiblock/light_fission_reactor/lfr_fuel_bar_top"
+        },
         "stnc:liquid_pressurizer": {
             "textures": "textures/stnc/models/liquid_pressurizer_texture"
         },

@@ -18,6 +18,18 @@
             ]
         },
         {
+            "group_name": "itemGroup.stnc.light_fission_reactor",
+            "icon": "stnc:lfr_controller",
+            "list": [
+                "stnc:lfr_controller",
+                "stnc:lfr_fluid_io1",
+                "stnc:lfr_fluid_io2",
+                "stnc:lfr_frame",
+                "stnc:lfr_fuel_column",
+                "stnc:lfr_item_io1"
+            ]
+        },
+        {
             "group_name": "itemGroup.stnc.turbine_generator",
             "icon": "stnc:tg_controller",
             "list": [
